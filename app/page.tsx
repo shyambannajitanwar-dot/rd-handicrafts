@@ -42,12 +42,21 @@ export default function Home() {
           {mobileOpen ? <X/> : <Menu/>}
         </button>
 
-        <a className="brand" href="/">
+<a className="brand" href="/">
   <img
     src="/rd-handicrafts-logo.png"
     alt="RD Handicrafts"
-    style={{ width: 65, height: 65, objectFit: "contain", borderRadius: "50%" }}
+    style={{
+      width: 65,
+      height: 65,
+      objectFit: "contain",
+      borderRadius: "50%"
+    }}
   />
+  <span>
+    HANDICRAFTS
+    <small>INDIAN HAND-PRINTED ELEGANCE</small>
+  </span>
 </a>
 
         <nav className={mobileOpen ? "nav nav-open" : "nav"}>
@@ -159,11 +168,21 @@ export default function Home() {
         <div className="footer-main">
           <div className="footer-brand">
             <a className="brand light" href="/">
+ <a className="brand light" href="/">
   <img
     src="/rd-handicrafts-logo.png"
     alt="RD Handicrafts"
-    style={{ width: 75, height: 75, objectFit: "contain", borderRadius: "50%" }}
+    style={{
+      width: 75,
+      height: 75,
+      objectFit: "contain",
+      borderRadius: "50%"
+    }}
   />
+  <span>
+    HANDICRAFTS
+    <small>INDIAN HAND-PRINTED ELEGANCE</small>
+  </span>
 </a>
             <p>Celebrating Indian prints, colour and timeless saree style.</p>
           </div>
