@@ -2,19 +2,13 @@
 
 import { useMemo, useState } from "react";
 import { Search, ShoppingBag, Menu, X, ArrowRight, Heart, Instagram, Leaf, Truck, ShieldCheck, Sparkles } from "lucide-react";
+import { products } from "./products";
 
 type Product = { id: number; name: string; category: string; price: number; oldPrice: number; image: string; tag: string; description: string };
 
-const products: Product[] = [
-  { id: 1, name: "Gulab Bagh Block Print Saree", category: "Block Print", price: 1899, oldPrice: 2499, image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=900&q=85", tag: "Bestseller", description: "A graceful floral-inspired print for everyday elegance." },
-  { id: 2, name: "Saanjh Floral Cotton Saree", category: "Floral Prints", price: 2199, oldPrice: 2799, image: "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=900&q=85", tag: "New", description: "Lightweight comfort with a timeless traditional look." },
-  { id: 3, name: "Bagru Heritage Print Saree", category: "Bagru", price: 2499, oldPrice: 2999, image: "https://images.unsplash.com/photo-1583391733956-6c78276477e7?auto=format&fit=crop&w=900&q=85", tag: "Handcrafted", description: "Inspired by the rich heritage of Indian hand printing." },
-  { id: 4, name: "Sanganeri Gulmohar Saree", category: "Sanganeri", price: 1999, oldPrice: 2599, image: "https://images.unsplash.com/photo-1610189012906-4c2f5e7c7f4b?auto=format&fit=crop&w=900&q=85", tag: "Popular", description: "Delicate motifs and a fresh, versatile palette." },
-  { id: 5, name: "Madhuban Garden Cotton Saree", category: "Floral Prints", price: 2299, oldPrice: 2899, image: "https://images.unsplash.com/photo-1610030469668-8e9f641aaf2b?auto=format&fit=crop&w=900&q=85", tag: "Editor's pick", description: "A charming statement piece for festive and casual wear." },
-  { id: 6, name: "Rangrez Traditional Print Saree", category: "Block Print", price: 1799, oldPrice: 2299, image: "https://images.unsplash.com/photo-1609357605129-26f69add5d6e?auto=format&fit=crop&w=900&q=85", tag: "Value pick", description: "An easy-to-style classic with artisanal character." },
-];
 
-const categories = ["All Sarees", "Block Print", "Sanganeri", "Bagru", "Floral Prints"];
+
+const categories = ["All Sarees", "Sarees"];
 const money = (n: number) => "₹" + n.toLocaleString("en-IN");
 
 export default function Home() {
@@ -67,9 +61,9 @@ export default function Home() {
       <section className="shop-section section" id="shop">
         <div className="section-heading"><div><p className="eyebrow">A CURATED SELECTION</p><h2>Find your <em>forever saree.</em></h2></div><p>Beautiful prints, versatile drapes, and a touch of tradition in every detail.</p></div>
         <div className="category-row">{categories.map(c => <button key={c} onClick={() => setActive(c)} className={active === c ? "category active" : "category"}>{c}</button>)}</div>
-        <div className="product-grid">{visible.map(p => <article className="product-card" key={p.id}><div className="product-image"><img src={p.image} alt={p.name}/><span className="product-tag">{p.tag}</span><button className="wish" aria-label="Save item"><Heart size={18}/></button><button className="quick-add" onClick={() => add(p.id)}>Add to bag <span>+</span></button></div><div className="product-info"><div><h3>{p.name}</h3><p>{p.category}</p></div><div className="price">{money(p.price)}<del>{money(p.oldPrice)}</del></div></div></article>)}</div>
+        <div className="product-grid">{visible.map(p => <article className="product-card" key={p.id}><div className="product-image"><img src={p.image} alt={p.name}/><span className="product-tag">{p.tag}</span><button className="wish" aria-label="Save item"><Heart size={18}/></button><button className="quick-add" onClick={() => add(p.id)}>Add to bag <span>+</span></button></div><div className="product-info"><div><h3>{p.name}</h3><p>{p.category}</p></div><div className="price">{money(p.price)}</div></div></article>)}</div>
         {visible.length === 0 && <p className="empty">No sarees match that search. Try another name or category.</p>}
-        <p className="catalog-note">Product names, photos and prices shown are sample placeholders. Replace them with your actual catalogue before launch.</p>
+      <p className="catalog-note">Explore our collection of 53 beautiful sarees, all at just ₹599.</p>
       </section>
 
       <section className="story-section" id="story"><div className="story-image"></div><div className="story-copy"><p className="eyebrow">THE HEART OF RD HANDICRAFTS</p><h2>Tradition is not just worn.<br/><em>It is carried forward.</em></h2><p>We believe every print carries a little piece of India's rich textile story. RD Handicrafts brings hand-printed saree inspiration into a modern wardrobe — celebrating colour, craft and individuality.</p><a href="#contact" className="text-link">Get to know us <ArrowRight size={16}/></a></div></section>
