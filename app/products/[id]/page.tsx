@@ -13,8 +13,17 @@ export default async function ProductPage({
 
   if (!product) notFound();
 
+  const productUrl = `https://rd-handicrafts.vercel.app/products/${product.id}`;
+
   const message = encodeURIComponent(
-    `Hello RD Handicrafts! I want to order ${product.name}. Price: ₹${product.price}. Please share order details.`
+    `Hello RD Handicrafts! I want to order ${product.name}.
+
+Price: ₹${product.price}
+Delivery: FREE
+
+Product Link: ${productUrl}
+
+Please share order details.`
   );
 
   return (
@@ -24,7 +33,6 @@ export default async function ProductPage({
       padding: "30px 20px",
       color: "#34271f"
     }}>
-
       <Link href="/" style={{
         color: "#79513e",
         textDecoration: "none",
@@ -40,7 +48,6 @@ export default async function ProductPage({
         marginTop: 28,
         alignItems: "start"
       }}>
-
         <div>
           <img
             src={product.image}
@@ -63,10 +70,7 @@ export default async function ProductPage({
             RD HANDICRAFTS
           </p>
 
-          <h1 style={{
-            fontSize: 30,
-            margin: "12px 0"
-          }}>
+          <h1 style={{ fontSize: 30, margin: "12px 0" }}>
             {product.name}
           </h1>
 
