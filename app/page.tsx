@@ -42,10 +42,13 @@ export default function Home() {
           {mobileOpen ? <X/> : <Menu/>}
         </button>
 
-        <a className="brand" href="#">
-          <span className="brand-mark">RD</span>
-          <span>HANDICRAFTS<small>INDIAN HAND-PRINTED ELEGANCE</small></span>
-        </a>
+        <a className="brand" href="/">
+  <img
+    src="/rd-handicrafts-logo.png"
+    alt="RD Handicrafts"
+    style={{ width: 65, height: 65, objectFit: "contain", borderRadius: "50%" }}
+  />
+</a>
 
         <nav className={mobileOpen ? "nav nav-open" : "nav"}>
           <a href="#home" onClick={() => setMobileOpen(false)}>Home</a>
@@ -155,11 +158,17 @@ export default function Home() {
       <footer id="contact">
         <div className="footer-main">
           <div className="footer-brand">
-            <a className="brand light" href="#"><span className="brand-mark">RD</span><span>HANDICRAFTS<small>INDIAN HAND-PRINTED ELEGANCE</small></span></a>
+            <a className="brand light" href="/">
+  <img
+    src="/rd-handicrafts-logo.png"
+    alt="RD Handicrafts"
+    style={{ width: 75, height: 75, objectFit: "contain", borderRadius: "50%" }}
+  />
+</a>
             <p>Celebrating Indian prints, colour and timeless saree style.</p>
           </div>
           <div><h4>EXPLORE</h4><a href="#shop">Shop all sarees</a><a href="#story">Our story</a><a href="#contact">Contact us</a></div>
-          <div><h4>GET IN TOUCH</h4><p>Add your WhatsApp number</p><p>Add your email address</p><p>India</p></div>
+          <div><h4>GET IN TOUCH</h4><p>Add your WhatsApp number</p><a href="mailto:rahuldevpandit61@gmail.com">   rahuldevpandit61@gmail.com </a><p>India</p></div>
           <div><h4>FOLLOW ALONG</h4><a href="#contact"><Instagram size={16}/> Instagram</a></div>
         </div>
         <div className="footer-bottom">
