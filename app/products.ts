@@ -10,7 +10,7 @@ export type Product = {
 };
 
 export const products: Product[] = [
-  { id: 1, name: "Saree 01", category: "Sarees", price: 599, oldPrice: 599, image: "/sarees/saree-01.jpeg", tag: "Under ₹599", description: "RD Handicrafts saree design 01." },
+  { id: 1, name: "Green Floral Printed Saree", category: "Sarees", price: 599, oldPrice: 599, image: "/sarees/saree-01.jpeg", tag: "Under ₹599", description: "RD Handicrafts saree design 01." },
   { id: 2, name: "Saree 02", category: "Sarees", price: 599, oldPrice: 599, image: "/sarees/saree-02.jpeg", tag: "Under ₹599", description: "RD Handicrafts saree design 02." },
   { id: 3, name: "Saree 03", category: "Sarees", price: 599, oldPrice: 599, image: "/sarees/saree-03.jpeg", tag: "Under ₹599", description: "RD Handicrafts saree design 03." },
   { id: 4, name: "Saree 04", category: "Sarees", price: 599, oldPrice: 599, image: "/sarees/saree-04.jpeg", tag: "Under ₹599", description: "RD Handicrafts saree design 04." },
