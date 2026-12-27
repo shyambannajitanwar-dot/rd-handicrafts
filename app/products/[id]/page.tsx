@@ -13,13 +13,14 @@ export default async function ProductPage({
 
   if (!product) notFound();
 
+  const isSaree = product.category === "Sarees";
   const productUrl = `https://rd-handicrafts.vercel.app/products/${product.id}`;
 
   const message = encodeURIComponent(
     `Hello RD Handicrafts! I want to order ${product.name}.
 
 Price: ₹${product.price}
-Delivery: FREE
+Delivery: ${isSaree ? "FREE" : "Confirm at checkout"}
 
 Product Link: ${productUrl}
 
@@ -38,7 +39,7 @@ Please share order details.`
         textDecoration: "none",
         fontWeight: 600
       }}>
-        ← Back to all sarees
+        ← Back to collection
       </Link>
 
       <div style={{
@@ -89,7 +90,7 @@ Please share order details.`
               ₹{product.price}
             </span>
 
-            <span style={{
+            {isSaree && <span style={{
               background: "#e8f5e9",
               color: "#28753a",
               padding: "7px 12px",
@@ -98,7 +99,7 @@ Please share order details.`
               fontWeight: 700
             }}>
               FREE DELIVERY
-            </span>
+            </span>}
           </div>
 
           <div style={{
@@ -111,6 +112,7 @@ Please share order details.`
               Product Description
             </h2>
 
+            {isSaree ? <>
             <p style={{ lineHeight: 1.8, margin: "8px 0" }}>
               Cotton saree with blouse.
             </p>
@@ -126,6 +128,7 @@ Please share order details.`
             <p style={{ lineHeight: 1.8, margin: "8px 0" }}>
               <b>Blouse:</b> 1 metre
             </p>
+            </> : <p style={{ lineHeight: 1.8, margin: "8px 0" }}>{product.description}</p>}
           </div>
 
           <h3 style={{ fontSize: 19, marginBottom: 12 }}>
@@ -133,12 +136,14 @@ Please share order details.`
           </h3>
 
           <p style={{ lineHeight: 1.9 }}>
+            {isSaree && <>
             ✓ Beautiful cotton saree collection
             <br />
             ✓ Matching blouse piece included
             <br />
             ✓ Free delivery
             <br />
+            </>}
             ✓ Easy ordering through WhatsApp
           </p>
 

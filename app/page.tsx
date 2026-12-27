@@ -9,11 +9,11 @@ import {
 } from "lucide-react";
 import { products } from "./products";
 
-const categories = ["All Sarees", "Sarees"];
+const categories = ["All Products", "Sarees", "Suits"];
 const money = (n: number) => "₹" + n.toLocaleString("en-IN");
 
 export default function Home() {
-  const [active, setActive] = useState("All Sarees");
+  const [active, setActive] = useState("All Products");
   const [query, setQuery] = useState("");
   const [cart, setCart] = useState<number[]>([]);
   const [cartOpen, setCartOpen] = useState(false);
@@ -21,7 +21,7 @@ export default function Home() {
   const [notice, setNotice] = useState("");
 
   const visible = useMemo(() => products.filter(p =>
-    (active === "All Sarees" || p.category === active) &&
+    (active === "All Products" || p.category === active) &&
     (p.name.toLowerCase().includes(query.toLowerCase()) ||
       p.category.toLowerCase().includes(query.toLowerCase()))
   ), [active, query]);
@@ -63,7 +63,7 @@ export default function Home() {
 
         <nav className={mobileOpen ? "nav nav-open" : "nav"}>
           <a href="#home" onClick={() => setMobileOpen(false)}>Home</a>
-          <a href="#shop" onClick={() => setMobileOpen(false)}>Shop Sarees</a>
+          <a href="#shop" onClick={() => setMobileOpen(false)}>Shop</a>
           <a href="#story" onClick={() => setMobileOpen(false)}>Our Story</a>
           <a href="#contact" onClick={() => setMobileOpen(false)}>Contact</a>
         </nav>
@@ -77,7 +77,7 @@ export default function Home() {
                 setQuery(e.target.value);
                 document.getElementById("shop")?.scrollIntoView({ behavior: "smooth" });
               }}
-              placeholder="Search sarees"
+              placeholder="Search products"
             />
           </label>
 
@@ -123,14 +123,14 @@ export default function Home() {
         <div className="section-heading">
           <div>
             <p className="eyebrow">A CURATED SELECTION</p>
-            <h2>Find your <em>forever saree.</em></h2>
+            <h2>Shop our <em>collection.</em></h2>
           </div>
-          <p>Beautiful prints, versatile drapes, and a touch of tradition in every detail.</p>
+          <p>Discover hand-printed styles by colour, design and collection.</p>
         </div>
 
         <div className="category-row">
           {categories.map(c => (
-            <button key={c} onClick={() => setActive(c)} className={active === c ? "category active" : "category"}>
+            <button key={c} aria-pressed={active === c} onClick={() => setActive(c)} className={active === c ? "category active" : "category"}>
               {c}
             </button>
           ))}
@@ -166,9 +166,9 @@ export default function Home() {
         </div>
 
         {visible.length === 0 && (
-          <p className="empty">No sarees match that search. Try another name or category.</p>
+          <p className="empty">{active === "Suits" && !products.some(p => p.category === "Suits") ? "Our suit collection is coming soon." : "No products match that search. Try another name or category."}</p>
         )}
-        <p className="catalog-note">Explore our collection of 53 beautiful sarees, all at just ₹599.</p>
+        {visible.length > 0 && <p className="catalog-note">{visible.length} {visible.length === 1 ? "product" : "products"} available</p>}
       </section>
 
       <section className="story-section" id="story">
@@ -186,7 +186,7 @@ export default function Home() {
       <section className="newsletter">
         <p className="eyebrow">A NOTE FROM OUR WORLD</p>
         <h2>Good things are <em>worth sharing.</em></h2>
-        <p>Have a question about a saree or want help choosing one? We'd love to hear from you.</p>
+        <p>Have a question about a product or want help choosing one? We'd love to hear from you.</p>
         <a className="primary-btn" href="#contact">Talk to our team <ArrowRight size={17} /></a>
       </section>
 
@@ -209,7 +209,7 @@ export default function Home() {
 
           <div>
             <h4>EXPLORE</h4>
-            <a href="#shop">Shop all sarees</a>
+            <a href="#shop">Shop all products</a>
             <a href="#story">Our story</a>
             <a href="#contact">Contact us</a>
           </div>
@@ -276,7 +276,7 @@ export default function Home() {
               <div className="empty-cart">
                 <ShoppingBag size={34} />
                 <p>Your bag is waiting for something beautiful.</p>
-                <button className="primary-btn" onClick={() => setCartOpen(false)}>Explore sarees</button>
+                <button className="primary-btn" onClick={() => setCartOpen(false)}>Explore products</button>
               </div>
             )}
           </aside>
