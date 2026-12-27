@@ -254,3 +254,11 @@ footer { background: #20382e; padding: 52px 5% 22px; }
   .gallery-caption { font-size: 10px; min-height: 32px; display: grid; place-items: center; }
   .product-image > a.choose-variant { padding: 10px; font-size: 11px; }
 }
+
+/* Linen suit set product specifications */
+.suit-fabric-table { margin-top: 17px; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; font-size: 14px; }
+.suit-fabric-table > div { display: grid; grid-template-columns: .9fr 1.4fr .7fr; gap: 10px; padding: 13px 11px; border-bottom: 1px solid var(--line); align-items: center; }
+.suit-fabric-table > div:last-child { border-bottom: 0; }
+.suit-fabric-heading { background: var(--paper); color: var(--ink); font-weight: 600; font-size: 12px; }
+.suit-fabric-table > div > :last-child { text-align: right; white-space: nowrap; }
+@media (max-width: 480px) { .suit-fabric-table { font-size: 13px; } .suit-fabric-table > div { padding: 12px 9px; gap: 7px; } }

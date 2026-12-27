@@ -16,13 +16,15 @@ export default async function ProductPage({
   if (product.category === "Short Kurtis" && product.variants?.length) return <KurtiDetails product={product} />;
 
   const isSaree = product.category === "Sarees";
+  const isSuit = product.category === "Suits";
+  const freeDelivery = isSaree || isSuit;
   const productUrl = `https://rd-handicrafts.vercel.app/products/${product.id}`;
 
   const message = encodeURIComponent(
     `Hello RD Handicrafts! I want to order ${product.name}.
 
 Price: ₹${product.price}
-Delivery: ${isSaree ? "FREE" : "Confirm at checkout"}
+Delivery: ${freeDelivery ? "FREE" : "Confirm at checkout"}
 
 Product Link: ${productUrl}
 
@@ -89,10 +91,15 @@ Please share order details.`
               fontWeight: 700,
               color: "#9b684b"
             }}>
-              ₹{product.price}
+              ₹{product.price.toLocaleString("en-IN")}
             </span>
 
-            {isSaree && <span style={{
+            {product.oldPrice > product.price && <>
+              <del style={{ color: "#806e62", fontSize: 19 }}>₹{product.oldPrice.toLocaleString("en-IN")}</del>
+              <span style={{ background: "#e8f5e9", color: "#28753a", fontWeight: 600, padding: "5px 9px", borderRadius: 5, fontSize: 12 }}>Save ₹{product.oldPrice - product.price}</span>
+            </>}
+
+            {freeDelivery && <span style={{
               background: "#e8f5e9",
               color: "#28753a",
               padding: "7px 12px",
@@ -130,6 +137,16 @@ Please share order details.`
             <p style={{ lineHeight: 1.8, margin: "8px 0" }}>
               <b>Blouse:</b> 1 metre
             </p>
+            </> : isSuit ? <>
+              <p style={{ lineHeight: 1.8, margin: "8px 0" }}>
+                Hand block printed linen suit set with a linen-cotton dupatta.
+              </p>
+              <div className="suit-fabric-table">
+                <div className="suit-fabric-heading"><span>Piece</span><span>Fabric</span><span>Length</span></div>
+                <div><b>Top</b><span>Linen cotton</span><span>2.5 m</span></div>
+                <div><b>Bottom</b><span>Cotton</span><span>2.5 m</span></div>
+                <div><b>Dupatta</b><span>Linen cotton</span><span>2.5 m</span></div>
+              </div>
             </> : <p style={{ lineHeight: 1.8, margin: "8px 0" }}>{product.description}</p>}
           </div>
 
@@ -143,9 +160,14 @@ Please share order details.`
             <br />
             ✓ Matching blouse piece included
             <br />
-            ✓ Free delivery
-            <br />
             </>}
+            {isSuit && <>
+              ✓ Three-piece suit set
+              <br />
+              ✓ Coordinated linen-cotton dupatta
+              <br />
+            </>}
+            {freeDelivery && <>✓ Free delivery<br /></>}
             ✓ Easy ordering through WhatsApp
           </p>
 

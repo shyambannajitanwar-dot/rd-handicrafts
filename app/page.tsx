@@ -13,6 +13,26 @@ import ProductGallery from "./ProductGallery";
 const categories = ["All Products", "Sarees", "Short Kurtis", "Suits"];
 const money = (n: number) => "₹" + n.toLocaleString("en-IN");
 
+// Interleave the three collections in a stable order. Category filters retain
+// their original order, and a reload will not rearrange the catalog.
+const mixedProducts = (() => {
+  const groups = {
+    Sarees: products.filter(p => p.category === "Sarees"),
+    "Short Kurtis": products.filter(p => p.category === "Short Kurtis"),
+    Suits: products.filter(p => p.category === "Suits"),
+  };
+  const order = ["Sarees", "Suits", "Sarees", "Short Kurtis", "Sarees", "Suits", "Sarees", "Suits", "Sarees"] as const;
+  const result: typeof products = [];
+  while (Object.values(groups).some(group => group.length > 0)) {
+    for (const category of order) {
+      const product = groups[category].shift();
+      if (product) result.push(product);
+    }
+  }
+  return result;
+})();
+
+
 export default function Home() {
   const [active, setActive] = useState("All Products");
   const [query, setQuery] = useState("");
@@ -21,7 +41,7 @@ export default function Home() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [notice, setNotice] = useState("");
 
-  const visible = useMemo(() => products.filter(p =>
+  const visible = useMemo(() => (active === "All Products" ? mixedProducts : products).filter(p =>
     (active === "All Products" || p.category === active) &&
     (p.name.toLowerCase().includes(query.toLowerCase()) ||
       p.category.toLowerCase().includes(query.toLowerCase()) ||
@@ -43,7 +63,7 @@ export default function Home() {
   return (
     <main>
       <div className="announcement">
-        A little tradition, a lot of love · Free shipping on orders above ₹2,999
+        A little tradition, a lot of love · Free delivery on all listed products
       </div>
 
       <header className="header">
@@ -96,7 +116,7 @@ export default function Home() {
           <p className="eyebrow"><span /> ROOTED IN TRADITION, MADE FOR TODAY</p>
           <h1>Wear a story.<br /><em>Feel the craft.</em></h1>
           <p className="hero-text">
-            Celebrate the beauty of Indian hand-printed sarees and short jackets — thoughtfully curated for the moments that matter and the everyday in between.
+            Celebrate the beauty of Indian hand-printed sarees, short jackets and linen suits — thoughtfully curated for the moments that matter and the everyday in between.
           </p>
           <a className="primary-btn" href="#shop">
             Explore the collection <ArrowRight size={17} />
@@ -270,10 +290,10 @@ export default function Home() {
                   <span>Subtotal</span>
                   <b>{money(total)}</b>
                 </div>
-                <p className="cart-hint">Shipping and final details can be confirmed at checkout.</p>
+                <p className="cart-hint">Free delivery on listed products. Confirm final details on WhatsApp.</p>
                 <a
                   className="primary-btn checkout"
-                  href={`https://wa.me/919950448001?text=${encodeURIComponent("Hello RD Handicrafts! I'd like to order: " + cartProducts.map(p => p.name).join(", ") + ". Total: " + money(total))}`}
+                  href={`https://wa.me/919950448001?text=${encodeURIComponent("Hello RD Handicrafts! I'd like to order: " + cartProducts.map(p => p.name).join(", ") + ". Total: " + money(total) + ". Delivery: FREE")}`}
                   target="_blank"
                   rel="noreferrer"
                 >
