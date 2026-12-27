@@ -106,8 +106,8 @@ export default function StoreShell({children}:{children:ReactNode}) {
           </div>
 
           <div>
-            <h4>FOLLOW ALONG</h4>
-            <a href="#contact"><Instagram size={16} /> Instagram</a>
+            <h4>CUSTOMER CARE</h4>
+            <a href="https://wa.me/919950448001" target="_blank" rel="noreferrer">Shipping &amp; order help</a>
           </div>
         </div>
 
