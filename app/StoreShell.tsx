@@ -1,0 +1,132 @@
+"use client";
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import Link from "next/link";
+import { useRouter, usePathname } from "next/navigation";
+import { ArrowRight, Heart, ChevronDown, ShoppingBag, Menu, X, MessageCircle } from "lucide-react";
+import { products } from "./products";
+import { mixedProducts, money, getCollection, prints } from "./collections";
+import ProductSearch, { matchesProduct } from "./ProductSearch";
+
+type Store = { wishlist: number[]; toggleWish: (id:number) => void; add: (id:number)=>void };
+const StoreContext = createContext<Store>({wishlist:[],toggleWish:()=>{},add:()=>{}});
+export const useStore = () => useContext(StoreContext);
+const menu = [
+  {title:"Sarees",slugs:["sarees","cotton-sarees","maheswari-silk-sarees"]},
+  {title:"Short Kurtis",slugs:["short-kurtis"]},
+  {title:"Suits",slugs:["suits","linen-suits"]},
+  {title:"Shop by Print",slugs:prints.map(p=>p.slug)}
+];
+function readIds(key: string): number[] {
+  try { const value: unknown = JSON.parse(localStorage.getItem(key) ?? "[]"); return Array.isArray(value) ? value.filter((id): id is number => typeof id === "number" && products.some(p=>p.id===id)) : []; }
+  catch { return []; }
+}
+export default function StoreShell({children}:{children:ReactNode}) {
+  const [cart,setCart]=useState<number[]>([]);
+  const [wishlist,setWishlist]=useState<number[]>([]);
+  const [loaded,setLoaded]=useState(false);
+  const [cartOpen,setCartOpen]=useState(false);
+  const [mobileOpen,setMobileOpen]=useState(false);
+  const [openMenu,setOpenMenu]=useState("");
+  const [query,setQuery]=useState("");
+  const [notice,setNotice]=useState("");
+  const router=useRouter();
+  const path=usePathname();
+  useEffect(()=>{setCart(readIds("rd-cart"));setWishlist(readIds("rd-wishlist"));setLoaded(true);},[]);
+  useEffect(()=>{if(loaded){try{localStorage.setItem("rd-cart",JSON.stringify(cart));localStorage.setItem("rd-wishlist",JSON.stringify(wishlist));}catch{}}},[cart,wishlist,loaded]);
+  useEffect(()=>{setOpenMenu("");setMobileOpen(false);setQuery("");},[path]);
+  useEffect(()=>{if(!notice)return;const timer=setTimeout(()=>setNotice(""),1700);return()=>clearTimeout(timer);},[notice]);
+  useEffect(()=>{const close=(e:KeyboardEvent)=>{if(e.key==="Escape"){setOpenMenu("");setMobileOpen(false);setCartOpen(false);}};window.addEventListener("keydown",close);return()=>window.removeEventListener("keydown",close);},[]);
+  const results=useMemo(()=>mixedProducts.filter(p=>matchesProduct(p,query)),[query]);
+  const cartProducts=cart.map(id=>products.find(p=>p.id===id)!).filter(Boolean);
+  const total=cartProducts.reduce((s,p)=>s+p.price,0);
+  const add=(id:number)=>{setCart(v=>[...v,id]);setNotice("Added to your bag");};
+  const toggleWish=(id:number)=>setWishlist(v=>v.includes(id)?v.filter(x=>x!==id):[...v,id]);
+  const close=()=>{setOpenMenu("");setMobileOpen(false);};
+  const search=()=>{close();router.push("/collections/all"+(query.trim()?"?q="+encodeURIComponent(query.trim()):""));};
+  return <StoreContext.Provider value={{wishlist,toggleWish,add}}>
+    <div className="announcement">Free delivery across India · Hand-printed Indian textiles</div>
+    <header className="store-header" onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node|null))setOpenMenu("");}}>
+      <div className="store-top">
+        <button type="button" className="store-mobile-toggle icon-btn" aria-label={mobileOpen?"Close menu":"Open menu"} aria-expanded={mobileOpen} onClick={()=>{setMobileOpen(v=>!v);setOpenMenu("");}}>{mobileOpen?<X/>:<Menu/>}</button>
+        <Link href="/" className="brand store-brand" onClick={close}><img src="/rd-handicrafts-logo.png" alt="RD Handicrafts" width="65" height="65"/><span>HANDICRAFTS<small>INDIAN HAND-PRINTED ELEGANCE</small></span></Link>
+        <div className="store-actions">
+          <ProductSearch query={query} onQueryChange={v=>{setQuery(v);close();}} results={results} onSubmitSearch={search}/>
+          <Link href="/collections/wishlist" className="store-action" aria-label={"Wishlist ("+wishlist.length+")"} onClick={close}><Heart size={21}/>{wishlist.length>0&&<b>{wishlist.length}</b>}</Link>
+          <button className="store-action" type="button" onClick={()=>{close();setCartOpen(true);}} aria-label={"Open shopping bag ("+cart.length+")"}><ShoppingBag size={21}/><b>{cart.length}</b></button>
+        </div>
+      </div>
+      <nav aria-label="Main navigation" className={"store-nav"+(mobileOpen?" store-nav-open":"")}>
+        <Link href="/" onClick={close}>Home</Link>
+        <Link href="/collections/new-arrivals" onClick={close}>New Arrivals</Link>
+        {menu.map(group=><div className="menu-group" key={group.title}>
+          <button className="nav-trigger" type="button" aria-expanded={openMenu===group.title} onClick={()=>setOpenMenu(v=>v===group.title?"":group.title)}>{group.title}<ChevronDown size={14}/></button>
+          {openMenu===group.title&&<div className="store-dropdown">
+            {group.slugs.map(slug=><Link key={slug} href={"/collections/"+slug} onClick={close}>{getCollection(slug)?.title}</Link>)}
+          </div>}
+        </div>)}
+        <Link href="/collections/sale" className="sale-nav" onClick={close}>Sale</Link>
+        <Link href="/collections/all" onClick={close}>All Products</Link>
+        <Link href="/#story" onClick={close}>Our Story</Link>
+      </nav>
+    </header>
+    {children}
+      <footer id="contact">
+        <div className="footer-main">
+          <div className="footer-brand">
+            <a className="brand light" href="/">
+              <img
+                src="/rd-handicrafts-logo.png"
+                alt="RD Handicrafts"
+                style={{ width: 75, height: 75, objectFit: "contain", borderRadius: "50%" }}
+              />
+              <span>
+                HANDICRAFTS
+                <small>INDIAN HAND-PRINTED ELEGANCE</small>
+              </span>
+            </a>
+            <p>Celebrating Indian prints, colour and timeless style.</p>
+          </div>
+
+          <div>
+            <h4>EXPLORE</h4>
+            <Link href="/collections/all">Shop all products</Link>
+            <Link href="/collections/cotton-sarees">Cotton Sarees</Link>
+            <Link href="/collections/maheswari-silk-sarees">Maheswari Silk Sarees</Link>
+            <Link href="/collections/short-kurtis">Short Kurtis & Jackets</Link>
+            <Link href="/collections/linen-suits">Linen Suit Sets</Link>
+            <a href="/#story">Our story</a>
+            <a href="/#contact">Contact us</a>
+          </div>
+
+          <div>
+            <h4>GET IN TOUCH</h4>
+            <a href="https://wa.me/919950448001" target="_blank" rel="noreferrer">WhatsApp: +91 99504 48001</a>
+            <a href="mailto:rahuldevpandit61@gmail.com">rahuldevpandit61@gmail.com</a>
+            <p>India</p>
+          </div>
+
+          <div>
+            <h4>FOLLOW ALONG</h4>
+            <a href="#contact"><Instagram size={16} /> Instagram</a>
+          </div>
+        </div>
+
+        <div className="footer-bottom">
+          <span>© 2026 RD Handicrafts. All rights reserved.</span>
+          <span>Made with love for Indian craft.</span>
+        </div>
+      </footer>
+
+
+    <a className="floating-whatsapp" href="https://wa.me/919950448001" target="_blank" rel="noreferrer" aria-label="Contact RD Handicrafts on WhatsApp"><MessageCircle size={23}/></a>
+    {notice&&<div className="toast" role="status">{notice} ✓</div>}
+    {cartOpen&&<div className="overlay" onClick={()=>setCartOpen(false)}>
+      <aside className="cart-drawer" aria-label="Shopping bag" role="dialog" aria-modal="true" onClick={e=>e.stopPropagation()}>
+        <div className="cart-head"><h2>Your bag ({cart.length})</h2><button className="icon-btn" aria-label="Close bag" onClick={()=>setCartOpen(false)}><X/></button></div>
+        {cartProducts.length?<><div className="cart-items">{cartProducts.map((p,i)=><div className="cart-item" key={p.id+"-"+i}><Link href={"/products/"+p.id} onClick={()=>setCartOpen(false)}><img src={p.image} alt={p.name}/></Link><div><b>{p.name}</b><p>{money(p.price)}</p><button onClick={()=>setCart(v=>v.filter((_,j)=>j!==i))}>Remove</button></div></div>)}</div>
+          <div className="cart-total"><span>Subtotal</span><b>{money(total)}</b></div><p className="cart-hint">Free delivery on listed products. Confirm final details on WhatsApp.</p>
+          <a className="primary-btn checkout" href={"https://wa.me/919950448001?text="+encodeURIComponent("Hello RD Handicrafts! I'd like to order: "+cartProducts.map(p=>p.name).join(", ")+". Total: "+money(total)+". Delivery: FREE")} target="_blank" rel="noreferrer">Enquire on WhatsApp <ArrowRight size={17}/></a></>:<div className="empty-cart"><ShoppingBag size={34}/><p>Your bag is waiting for something beautiful.</p><Link href="/collections/all" className="primary-btn" onClick={()=>setCartOpen(false)}>Explore products</Link></div>}
+      </aside>
+    </div>}
+  </StoreContext.Provider>;
+}

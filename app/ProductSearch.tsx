@@ -21,10 +21,11 @@ export function matchesProduct(product: Product, query: string) {
   return words.every(word => searchable.includes(word));
 }
 
-export default function ProductSearch({ query, onQueryChange, results }: {
+export default function ProductSearch({ query, onQueryChange, results, onSubmitSearch }: {
   query: string;
   onQueryChange: (value: string) => void;
   results: Product[];
+  onSubmitSearch: () => void;
 }) {
   const [focused, setFocused] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -33,7 +34,7 @@ export default function ProductSearch({ query, onQueryChange, results }: {
   const showResults = () => {
     setFocused(false);
     inputRef.current?.blur();
-    document.getElementById("shop")?.scrollIntoView({ behavior: "smooth" });
+    onSubmitSearch();
   };
   return (
     <form className="header-search" role="search"

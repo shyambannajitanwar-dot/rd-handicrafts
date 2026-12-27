@@ -3,6 +3,8 @@ import { products } from "../../products";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import KurtiDetails from "../../KurtiDetails";
+import RelatedProducts, { DetailActions } from "../../RelatedProducts";
+import { collectionOf } from "../../collections";
 
 export default async function ProductPage({
   params,
@@ -13,7 +15,7 @@ export default async function ProductPage({
   const product = products.find((p) => p.id === Number(id));
 
   if (!product) notFound();
-  if (product.category === "Short Kurtis" && product.variants?.length) return <KurtiDetails product={product} />;
+  if (product.category === "Short Kurtis" && product.variants?.length) return <><KurtiDetails product={product} /><RelatedProducts id={product.id}/></>;
 
   const isSaree = product.category === "Sarees";
   const isSilkSaree = isSaree && product.sareeType === "Maheswari Silk";
@@ -33,14 +35,14 @@ Please share order details.`
   );
 
   return (
-    <main style={{
+    <><main style={{
       maxWidth: 1100,
       margin: "auto",
       padding: "30px 20px",
       color: "#34271f"
     }}>
-      <Link href="/" style={{
-        color: "#79513e",
+      <Link href={"/collections/"+collectionOf(product)} style={{
+        color: "var(--green)",
         textDecoration: "none",
         fontWeight: 600
       }}>
@@ -68,7 +70,7 @@ Please share order details.`
 
         <div>
           <p style={{
-            color: "#9b684b",
+            color: "var(--green)",
             letterSpacing: 2,
             fontSize: 13,
             fontWeight: 700
@@ -90,7 +92,7 @@ Please share order details.`
             <span style={{
               fontSize: 30,
               fontWeight: 700,
-              color: "#9b684b"
+              color: "var(--green)"
             }}>
               ₹{product.price.toLocaleString("en-IN")}
             </span>
@@ -123,7 +125,7 @@ Please share order details.`
             </h2>
 
             {isSilkSaree ? <>
-              <p style={{ color: "#9b684b", fontSize: 13, fontWeight: 700, letterSpacing: 1 }}>NEW ARRIVAL</p>
+              <p style={{ color: "var(--green)", fontSize: 13, fontWeight: 700, letterSpacing: 1 }}>NEW ARRIVAL</p>
               <p style={{ lineHeight: 1.8, margin: "8px 0" }}>Pure hand block printed Maheswari silk saree with blouse.</p>
               <dl className="silk-specs">
                 <div><dt>Quality</dt><dd>Silk by silk</dd></div>
@@ -196,7 +198,7 @@ Please share order details.`
               display: "block",
               textAlign: "center",
               padding: "16px 20px",
-              background: "#79513e",
+              background: "var(--green)",
               color: "white",
               borderRadius: 7,
               textDecoration: "none",
@@ -215,8 +217,9 @@ Please share order details.`
           }}>
             Have questions? Contact us on WhatsApp.
           </p>
+          <DetailActions product={product}/>
         </div>
       </div>
-    </main>
+    </main><RelatedProducts id={product.id}/></>
   );
 }
