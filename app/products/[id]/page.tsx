@@ -16,6 +16,7 @@ export default async function ProductPage({
   if (product.category === "Short Kurtis" && product.variants?.length) return <KurtiDetails product={product} />;
 
   const isSaree = product.category === "Sarees";
+  const isSilkSaree = isSaree && product.sareeType === "Maheswari Silk";
   const isSuit = product.category === "Suits";
   const freeDelivery = isSaree || isSuit;
   const productUrl = `https://rd-handicrafts.vercel.app/products/${product.id}`;
@@ -121,7 +122,17 @@ Please share order details.`
               Product Description
             </h2>
 
-            {isSaree ? <>
+            {isSilkSaree ? <>
+              <p style={{ color: "#9b684b", fontSize: 13, fontWeight: 700, letterSpacing: 1 }}>NEW ARRIVAL</p>
+              <p style={{ lineHeight: 1.8, margin: "8px 0" }}>Pure hand block printed Maheswari silk saree with blouse.</p>
+              <dl className="silk-specs">
+                <div><dt>Quality</dt><dd>Silk by silk</dd></div>
+                <div><dt>Size</dt><dd>6.5 metres including blouse</dd></div>
+                <div><dt>Approx. weight</dt><dd>470 grams</dd></div>
+                <div><dt>Print</dt><dd>Pure hand block</dd></div>
+              </dl>
+              <p style={{ lineHeight: 1.8, margin: "12px 0 0", fontWeight: 600 }}>Fixed price ₹2,499 · Free delivery</p>
+            </> : isSaree ? <>
             <p style={{ lineHeight: 1.8, margin: "8px 0" }}>
               Cotton saree with blouse.
             </p>
@@ -155,7 +166,13 @@ Please share order details.`
           </h3>
 
           <p style={{ lineHeight: 1.9 }}>
-            {isSaree && <>
+            {isSilkSaree && <>
+              ✓ Hand block printed Maheswari silk collection
+              <br />
+              ✓ Blouse included
+              <br />
+            </>}
+            {isSaree && !isSilkSaree && <>
             ✓ Beautiful cotton saree collection
             <br />
             ✓ Matching blouse piece included

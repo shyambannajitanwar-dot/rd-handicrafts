@@ -4,24 +4,27 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import {
-  Search, ShoppingBag, Menu, X, ArrowRight, Heart,
+  ShoppingBag, Menu, X, ArrowRight, Heart,
   Instagram, Leaf, Truck, ShieldCheck, Sparkles
 } from "lucide-react";
 import { products } from "./products";
 import ProductGallery from "./ProductGallery";
+import ProductSearch, { matchesProduct } from "./ProductSearch";
+import HeroCarousel from "./HeroCarousel";
 
 const categories = ["All Products", "Sarees", "Short Kurtis", "Suits"];
 const money = (n: number) => "₹" + n.toLocaleString("en-IN");
 
-// Interleave the three collections in a stable order. Category filters retain
-// their original order, and a reload will not rearrange the catalog.
+// Interleave cotton sarees, silk sarees, short kurtis and linen suits in a stable
+// order. Individual category filters retain their original product order.
 const mixedProducts = (() => {
   const groups = {
-    Sarees: products.filter(p => p.category === "Sarees"),
+    Cotton: products.filter(p => p.category === "Sarees" && p.sareeType !== "Maheswari Silk"),
+    Silk: products.filter(p => p.category === "Sarees" && p.sareeType === "Maheswari Silk"),
     "Short Kurtis": products.filter(p => p.category === "Short Kurtis"),
     Suits: products.filter(p => p.category === "Suits"),
   };
-  const order = ["Sarees", "Suits", "Sarees", "Short Kurtis", "Sarees", "Suits", "Sarees", "Suits", "Sarees"] as const;
+  const order = ["Cotton", "Suits", "Silk", "Short Kurtis", "Cotton", "Suits", "Cotton", "Silk", "Cotton", "Suits", "Cotton"] as const;
   const result: typeof products = [];
   while (Object.values(groups).some(group => group.length > 0)) {
     for (const category of order) {
@@ -33,6 +36,7 @@ const mixedProducts = (() => {
 })();
 
 
+
 export default function Home() {
   const [active, setActive] = useState("All Products");
   const [query, setQuery] = useState("");
@@ -41,12 +45,15 @@ export default function Home() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [notice, setNotice] = useState("");
 
+  const searchResults = useMemo(() => mixedProducts.filter(p => matchesProduct(p, query)), [query]);
   const visible = useMemo(() => (active === "All Products" ? mixedProducts : products).filter(p =>
-    (active === "All Products" || p.category === active) &&
-    (p.name.toLowerCase().includes(query.toLowerCase()) ||
-      p.category.toLowerCase().includes(query.toLowerCase()) ||
-      p.variants?.some(variant => variant.name.toLowerCase().includes(query.toLowerCase())))
+    (active === "All Products" || p.category === active) && matchesProduct(p, query)
   ), [active, query]);
+  const changeQuery = (value: string) => {
+    setQuery(value);
+    if (value.trim()) setActive("All Products");
+    setMobileOpen(false);
+  };
 
   const cartProducts = cart.map(id => products.find(p => p.id === id)!).filter(Boolean);
   const total = cartProducts.reduce((sum, p) => sum + p.price, 0);
@@ -91,17 +98,7 @@ export default function Home() {
         </nav>
 
         <div className="header-actions">
-          <label className="search-box">
-            <Search size={17} />
-            <input
-              value={query}
-              onChange={e => {
-                setQuery(e.target.value);
-                document.getElementById("shop")?.scrollIntoView({ behavior: "smooth" });
-              }}
-              placeholder="Search products"
-            />
-          </label>
+          <ProductSearch query={query} onQueryChange={changeQuery} results={searchResults} />
 
           <button className="bag-btn" onClick={() => setCartOpen(true)} aria-label="Open shopping bag">
             <ShoppingBag size={20} />
@@ -116,7 +113,7 @@ export default function Home() {
           <p className="eyebrow"><span /> ROOTED IN TRADITION, MADE FOR TODAY</p>
           <h1>Wear a story.<br /><em>Feel the craft.</em></h1>
           <p className="hero-text">
-            Celebrate the beauty of Indian hand-printed sarees, short jackets and linen suits — thoughtfully curated for the moments that matter and the everyday in between.
+            Celebrate the beauty of Indian hand-printed cotton and Maheswari silk sarees, short jackets and linen suits — thoughtfully curated for the moments that matter and the everyday in between.
           </p>
           <a className="primary-btn" href="#shop">
             Explore the collection <ArrowRight size={17} />
@@ -127,11 +124,7 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="hero-image-wrap">
-          <div className="hero-image"></div>
-          <div className="round-stamp">MADE WITH<br />LOVE & CRAFT<br /><span>✳</span></div>
-          <div className="hero-caption">THE HANDPRINT EDIT · 2026</div>
-        </div>
+        <HeroCarousel />
       </section>
 
       <section className="promise-strip">
@@ -167,7 +160,7 @@ export default function Home() {
                   href={"/products/" + p.id}
                   name={p.name}
                 /> : <Link href={"/products/" + p.id} style={{ display: "block", width: "100%" }}>
-                  <img src={p.image} alt={p.name} />
+                  <img src={p.image} alt={p.name} loading="lazy" decoding="async" />
                 </Link>}
                 <span className="product-tag">{p.tag}</span>
                 <button className="wish" aria-label="Save item"><Heart size={18} /></button>
@@ -185,7 +178,7 @@ export default function Home() {
                       {p.name}
                     </Link>
                   </h3>
-                  <p>{p.category}{p.variants ? " · " + p.variants.length + " designs" : ""}</p>
+                  <p>{p.category}{p.sareeType ? " · " + p.sareeType : ""}{p.variants ? " · " + p.variants.length + " designs" : ""}</p>
                 </div>
                 <div className="price">{money(p.price)}{p.oldPrice > p.price && <del>{money(p.oldPrice)}</del>}</div>
               </div>
@@ -196,7 +189,7 @@ export default function Home() {
         {visible.length === 0 && (
           <p className="empty">{active === "Suits" && !products.some(p => p.category === "Suits") ? "Our suit collection is coming soon." : "No products match that search. Try another name or category."}</p>
         )}
-        {visible.length > 0 && <p className="catalog-note">{visible.length} {visible.length === 1 ? "product" : "products"} available</p>}
+        {visible.length > 0 && <p className="catalog-note" aria-live="polite">{visible.length} {visible.length === 1 ? "product" : "products"} available</p>}
       </section>
 
       <section className="story-section" id="story">
