@@ -35,7 +35,7 @@ export default function HeritageCarousel() {
         const image = imageRefs.current[next];
         return image?.complete && image.naturalWidth > 0 ? next : current;
       });
-    }, 1000);
+    }, 1800);
     return () => window.clearInterval(timer);
   }, [playing, hovered, focused, active]);
 
