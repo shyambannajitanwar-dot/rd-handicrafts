@@ -8,8 +8,9 @@ import {
   Instagram, Leaf, Truck, ShieldCheck, Sparkles
 } from "lucide-react";
 import { products } from "./products";
+import ProductGallery from "./ProductGallery";
 
-const categories = ["All Products", "Sarees", "Suits"];
+const categories = ["All Products", "Sarees", "Short Kurtis", "Suits"];
 const money = (n: number) => "₹" + n.toLocaleString("en-IN");
 
 export default function Home() {
@@ -23,7 +24,8 @@ export default function Home() {
   const visible = useMemo(() => products.filter(p =>
     (active === "All Products" || p.category === active) &&
     (p.name.toLowerCase().includes(query.toLowerCase()) ||
-      p.category.toLowerCase().includes(query.toLowerCase()))
+      p.category.toLowerCase().includes(query.toLowerCase()) ||
+      p.variants?.some(variant => variant.name.toLowerCase().includes(query.toLowerCase())))
   ), [active, query]);
 
   const cartProducts = cart.map(id => products.find(p => p.id === id)!).filter(Boolean);
@@ -94,7 +96,7 @@ export default function Home() {
           <p className="eyebrow"><span /> ROOTED IN TRADITION, MADE FOR TODAY</p>
           <h1>Wear a story.<br /><em>Feel the craft.</em></h1>
           <p className="hero-text">
-            Celebrate the beauty of Indian hand-printed sarees — thoughtfully curated for the moments that matter and the everyday in between.
+            Celebrate the beauty of Indian hand-printed sarees and short jackets — thoughtfully curated for the moments that matter and the everyday in between.
           </p>
           <a className="primary-btn" href="#shop">
             Explore the collection <ArrowRight size={17} />
@@ -140,14 +142,20 @@ export default function Home() {
           {visible.map(p => (
             <article className="product-card" key={p.id}>
               <div className="product-image">
-                <Link href={`/products/${p.id}`} style={{ display: "block", width: "100%" }}>
+                {p.variants ? <ProductGallery
+                  slides={p.variants.flatMap(variant => variant.images.map(src => ({src, label: variant.name})))}
+                  href={"/products/" + p.id}
+                  name={p.name}
+                /> : <Link href={"/products/" + p.id} style={{ display: "block", width: "100%" }}>
                   <img src={p.image} alt={p.name} />
-                </Link>
+                </Link>}
                 <span className="product-tag">{p.tag}</span>
                 <button className="wish" aria-label="Save item"><Heart size={18} /></button>
-                <button className="quick-add" onClick={() => add(p.id)}>
+                {p.variants ? <Link className="quick-add choose-variant" href={"/products/" + p.id}>
+                  Choose design &amp; size <ArrowRight size={15} />
+                </Link> : <button className="quick-add" onClick={() => add(p.id)}>
                   Add to bag <span>+</span>
-                </button>
+                </button>}
               </div>
 
               <div className="product-info">
@@ -157,9 +165,9 @@ export default function Home() {
                       {p.name}
                     </Link>
                   </h3>
-                  <p>{p.category}</p>
+                  <p>{p.category}{p.variants ? " · " + p.variants.length + " designs" : ""}</p>
                 </div>
-                <div className="price">{money(p.price)}</div>
+                <div className="price">{money(p.price)}{p.oldPrice > p.price && <del>{money(p.oldPrice)}</del>}</div>
               </div>
             </article>
           ))}
@@ -177,7 +185,7 @@ export default function Home() {
           <p className="eyebrow">THE HEART OF RD HANDICRAFTS</p>
           <h2>Tradition is not just worn.<br /><em>It is carried forward.</em></h2>
           <p>
-            We believe every print carries a little piece of India's rich textile story. RD Handicrafts brings hand-printed saree inspiration into a modern wardrobe — celebrating colour, craft and individuality.
+            We believe every print carries a little piece of India's rich textile story. RD Handicrafts brings traditional hand-printed textiles into a modern wardrobe — celebrating colour, craft and individuality.
           </p>
           <a href="#contact" className="text-link">Get to know us <ArrowRight size={16} /></a>
         </div>
@@ -204,7 +212,7 @@ export default function Home() {
                 <small>INDIAN HAND-PRINTED ELEGANCE</small>
               </span>
             </a>
-            <p>Celebrating Indian prints, colour and timeless saree style.</p>
+            <p>Celebrating Indian prints, colour and timeless style.</p>
           </div>
 
           <div>

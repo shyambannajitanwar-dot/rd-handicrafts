@@ -184,3 +184,73 @@ footer { background: #20382e; padding: 52px 5% 22px; }
   html { scroll-behavior: auto; }
   .product-image img, .primary-btn, .product-card, .quick-add { transition: none; }
 }
+
+/* Short jacket collections: image galleries and variant-aware detail pages. */
+.gallery { width: 100%; min-width: 0; }
+.gallery-main { position: relative; overflow: hidden; background: #f0ede7; touch-action: pan-y; }
+.gallery-card .gallery-main { aspect-ratio: 4 / 5; }
+.gallery-main > img, .gallery-main .gallery-image-link, .gallery-main .gallery-image-link img { display: block; height: 100%; width: 100%; object-fit: contain; object-position: center; }
+.product-card:hover .gallery-main img { transform: none; }
+.gallery-arrow { position: absolute; z-index: 2; top: 50%; transform: translateY(-50%); width: 35px; height: 35px; border: 1px solid #e6ded6; border-radius: 100%; background: #fffdf9ed; color: var(--ink); display: grid; place-items: center; cursor: pointer; box-shadow: 0 2px 10px #0002; padding: 0; }
+.gallery-arrow:hover { background: white; color: var(--rust); }
+.gallery-prev { left: 8px; }
+.gallery-next { right: 8px; }
+.gallery-counter { position: absolute; bottom: 9px; right: 9px; color: white; background: #30251fbd; border-radius: 20px; font-size: 11px; padding: 5px 9px; pointer-events: none; font-variant-numeric: tabular-nums; }
+.gallery-caption { padding: 7px 8px; text-align: center; font-size: 11px; color: var(--muted); background: #fbf7f0; min-height: 29px; }
+.product-image > a.choose-variant { aspect-ratio: auto; display: flex; min-height: 44px; align-items: center; line-height: 1.3; }
+.kurti-detail-page { max-width: 1180px; margin: 0 auto; padding: 28px 24px 64px; }
+.kurti-back { display: inline-flex; align-items: center; gap: 8px; color: var(--rust); font-size: 14px; font-weight: 600; }
+.kurti-detail-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 46px; align-items: start; margin-top: 28px; }
+.kurti-photos { min-width: 0; }
+.gallery-detail .gallery-main { aspect-ratio: 2 / 3; max-height: 690px; border-radius: 14px; }
+.gallery-detail .gallery-arrow { width: 44px; height: 44px; }
+.gallery-thumbnails { display: flex; gap: 9px; overflow-x: auto; padding: 12px 2px 5px; }
+.gallery-thumbnails button { flex: 0 0 65px; height: 83px; background: #eee7dd; border: 2px solid transparent; border-radius: 6px; padding: 2px; cursor: pointer; overflow: hidden; }
+.gallery-thumbnails button[aria-pressed="true"] { border-color: var(--green); }
+.gallery-thumbnails img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 3px; }
+.kurti-details h1 { font: 500 clamp(25px, 3vw, 36px)/1.17 Georgia, serif; margin: 12px 0 18px; letter-spacing: -.025em; }
+.kurti-eyebrow { font-size: 11px; font-weight: 700; color: var(--rust); letter-spacing: .13em; margin: 4px 0; }
+.kurti-prices { display: flex; flex-wrap: wrap; align-items: center; gap: 13px; }
+.kurti-current-price { font-size: 31px; color: var(--green); font-weight: 700; }
+.kurti-prices del { color: var(--muted); font-size: 19px; }
+.kurti-save { background: #e3eddf; color: #345732; border-radius: 5px; padding: 5px 9px; font-size: 12px; font-weight: 600; }
+.kurti-perks { display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 19px 0 23px; padding-bottom: 22px; border-bottom: 1px solid var(--line); color: var(--green); font-size: 13px; font-weight: 600; }
+.kurti-perks span { display: inline-flex; align-items: center; gap: 7px; }
+.kurti-option { margin: 0 0 24px; }
+.kurti-option h2 { font-size: 15px; margin: 0 0 12px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 7px; }
+.kurti-option h2 span { color: var(--muted); font-size: 12px; font-weight: 400; }
+.kurti-variants { display: flex; gap: 9px; flex-wrap: wrap; }
+.kurti-variants button { position: relative; width: 108px; padding: 4px; border: 1px solid var(--line); background: white; color: var(--ink); cursor: pointer; display: flex; flex-direction: column; gap: 5px; border-radius: 7px; overflow: hidden; text-align: center; }
+.kurti-variants button.selected { border: 2px solid var(--green); padding: 3px; }
+.kurti-variants button img { width: 100%; height: 105px; object-fit: cover; object-position: center 32%; border-radius: 4px; }
+.kurti-variants span { display: block; font-size: 11px; line-height: 1.35; padding: 3px; }
+.variant-check { position: absolute; right: 7px; top: 7px; background: var(--green); color: white; border-radius: 50%; padding: 2px; }
+.kurti-sizes { display: flex; gap: 8px; flex-wrap: wrap; }
+.kurti-sizes button { min-width: 46px; min-height: 42px; border: 1px solid var(--line); background: white; color: var(--ink); border-radius: 5px; cursor: pointer; font-weight: 600; }
+.kurti-sizes button[aria-pressed="true"] { background: var(--green); color: white; border-color: var(--green); }
+.kurti-sizes button:disabled { color: #a59c93; text-decoration: line-through; background: #f5f0e9; cursor: not-allowed; }
+.kurti-hint { font-size: 12px; line-height: 1.5; color: var(--muted); margin: 10px 0 0; }
+.kurti-order { display: flex; align-items: center; justify-content: center; gap: 10px; border: none; border-radius: 6px; background: #345943; color: white; width: 100%; min-height: 50px; padding: 14px; font-weight: 700; font-size: 15px; cursor: pointer; }
+.kurti-order:disabled { background: #e5dfd5; color: #766960; cursor: not-allowed; }
+.kurti-order:not(:disabled):hover { background: #243f2f; }
+.kurti-description { border-top: 1px solid var(--line); margin-top: 25px; padding-top: 20px; }
+.kurti-description h2 { font-size: 18px; margin: 0 0 13px; }
+.kurti-description p { line-height: 1.7; font-size: 14px; color: #6d5e55; }
+.kurti-description dl { margin: 12px 0 0; font-size: 13px; }
+.kurti-description dl div { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0,1.1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.kurti-description dt { color: var(--muted); }
+.kurti-description dd { margin: 0; color: var(--ink); font-weight: 600; }
+.kurti-size-chart { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
+.kurti-size-chart th { background: #eee7dc; }
+.kurti-size-chart td, .kurti-size-chart th { padding: 10px 13px; border-bottom: 1px solid var(--line); }
+.gallery-arrow:focus-visible, .gallery-thumbnails button:focus-visible, .kurti-sizes button:focus-visible, .kurti-variants button:focus-visible { outline: 2px solid var(--rust); outline-offset: 3px; }
+@media (max-width: 700px) {
+  .kurti-detail-page { padding: 21px 16px 48px; }
+  .kurti-detail-grid { grid-template-columns: 1fr; gap: 25px; margin-top: 19px; }
+  .gallery-detail .gallery-main { max-height: 570px; }
+  .kurti-variants button { width: 99px; }
+  .kurti-variants button img { height: 94px; }
+  .gallery-card .gallery-arrow { width: 32px; height: 32px; }
+  .gallery-caption { font-size: 10px; min-height: 32px; display: grid; place-items: center; }
+  .product-image > a.choose-variant { padding: 10px; font-size: 11px; }
+}

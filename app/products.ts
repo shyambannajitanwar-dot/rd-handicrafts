@@ -1,12 +1,27 @@
+export const kurtiSizes = [
+  { label: "S", bust: 38 },
+  { label: "M", bust: 40 },
+  { label: "L", bust: 42 },
+  { label: "XL", bust: 44 },
+  { label: "XXL", bust: 46 },
+] as const;
+export type KurtiSize = (typeof kurtiSizes)[number]["label"];
+export type ProductVariant = {
+  name: string;
+  images: string[];
+  sizes?: KurtiSize[];
+};
+
 export type Product = {
   id: number;
   name: string;
-  category: "Sarees" | "Suits";
+  category: "Sarees" | "Short Kurtis" | "Suits";
   price: number;
   oldPrice: number;
   image: string;
   tag: string;
   description: string;
+  variants?: ProductVariant[];
 };
 
 export const products: Product[] = [
@@ -63,4 +78,90 @@ export const products: Product[] = [
   { id: 51, name: "Black & Maroon Paisley Border Hand Printed Saree", category: "Sarees", price: 599, oldPrice: 599, image: "/sarees/saree-51.jpeg", tag: "Under ₹599", description: "RD Handicrafts saree design 51." },
   { id: 52, name: "Purple & Pink Floral Hand Printed Saree", category: "Sarees", price: 599, oldPrice: 599, image: "/sarees/saree-52.jpeg", tag: "Under ₹599", description: "RD Handicrafts saree design 52." },
   { id: 53, name: "Sea Green Leaf Buti Hand Printed Saree", category: "Sarees", price: 599, oldPrice: 599, image: "/sarees/saree-53.jpeg", tag: "Under ₹599", description: "RD Handicrafts saree design 53." },
+
+  {
+    "id": 54,
+    "name": "Pink & Red Floral Bagru Hand Block Printed Short Jacket",
+    "category": "Short Kurtis",
+    "price": 799,
+    "oldPrice": 1199,
+    "image": "/kurtis/kurti-10.jpeg",
+    "tag": "Winter Special",
+    "description": "Traditional Bagru hand block printed short jacket with two layers and two pockets. Crafted in premium 60×60 cotton cambric with a cotton flex lining (asthar).",
+    "variants": [
+      {
+        "name": "Pink & Orange Floral",
+        "images": [
+          "/kurtis/kurti-10.jpeg",
+          "/kurtis/kurti-02.jpeg",
+          "/kurtis/kurti-01.jpeg",
+          "/kurtis/kurti-03.jpeg",
+          "/kurtis/kurti-04.jpeg"
+        ]
+      },
+      {
+        "name": "Red & Cream Floral Buti",
+        "images": [
+          "/kurtis/kurti-05.jpeg",
+          "/kurtis/kurti-08.jpeg",
+          "/kurtis/kurti-06.jpeg",
+          "/kurtis/kurti-07.jpeg",
+          "/kurtis/kurti-09.jpeg"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 55,
+    "name": "Blue Floral & Geometric Bagru Hand Block Printed Short Jacket",
+    "category": "Short Kurtis",
+    "price": 799,
+    "oldPrice": 1199,
+    "image": "/kurtis/kurti-11.jpeg",
+    "tag": "Winter Special",
+    "description": "Traditional Bagru hand block printed short jacket with two layers and two pockets. Crafted in premium 60×60 cotton cambric with a cotton flex lining (asthar).",
+    "variants": [
+      {
+        "name": "Navy Blue & Yellow Floral",
+        "images": [
+          "/kurtis/kurti-11.jpeg",
+          "/kurtis/kurti-12.jpeg",
+          "/kurtis/kurti-13.jpeg",
+          "/kurtis/kurti-14.jpeg",
+          "/kurtis/kurti-15.jpeg"
+        ],
+        "sizes": [
+          "S",
+          "M"
+        ]
+      },
+      {
+        "name": "Indigo Blue & White Geometric",
+        "images": [
+          "/kurtis/kurti-16.jpeg",
+          "/kurtis/kurti-18.jpeg",
+          "/kurtis/kurti-17.jpeg",
+          "/kurtis/kurti-19.jpeg",
+          "/kurtis/kurti-22.jpeg"
+        ],
+        "sizes": [
+          "S",
+          "M",
+          "L"
+        ]
+      },
+      {
+        "name": "Blue & Pink Floral",
+        "images": [
+          "/kurtis/kurti-20.jpeg",
+          "/kurtis/kurti-21.jpeg"
+        ],
+        "sizes": [
+          "L",
+          "XL",
+          "XXL"
+        ]
+      }
+    ]
+  },
 ];

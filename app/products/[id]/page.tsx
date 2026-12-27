@@ -2,6 +2,7 @@
 import { products } from "../../products";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import KurtiDetails from "../../KurtiDetails";
 
 export default async function ProductPage({
   params,
@@ -12,6 +13,7 @@ export default async function ProductPage({
   const product = products.find((p) => p.id === Number(id));
 
   if (!product) notFound();
+  if (product.category === "Short Kurtis" && product.variants?.length) return <KurtiDetails product={product} />;
 
   const isSaree = product.category === "Sarees";
   const productUrl = `https://rd-handicrafts.vercel.app/products/${product.id}`;
