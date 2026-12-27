@@ -549,3 +549,46 @@ html{scroll-padding-top:142px}
   .collection-feature .hero-text{font-size:13px}
   .collection-feature .hero-carousel-frame{aspect-ratio:1.1/1}
 }
+
+/* Heritage craft slideshow and continuously moving announcement strip */
+.heritage-carousel-frame{position:relative;overflow:hidden;aspect-ratio:3/2;border:5px solid var(--cream);border-radius:5px;box-shadow:8px 8px 0 #d7d5c7;background:#d7d5c7}
+.heritage-figure .heritage-slide{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;border:0;border-radius:0;box-shadow:none;opacity:0;transition:opacity 180ms ease-in-out;pointer-events:none}
+.heritage-figure .heritage-slide.is-active{opacity:1}
+.heritage-figure .heritage-carousel-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;margin-top:13px;min-height:26px}
+.heritage-slide-caption{font-size:10px;line-height:1.4;color:var(--muted)}
+.heritage-image-disclaimer{white-space:nowrap}
+.heritage-slide-controls{display:flex;gap:4px;align-items:center;flex-shrink:0}
+.heritage-dot,.heritage-play{border:0;background:transparent;color:var(--green);cursor:pointer;display:grid;place-items:center;padding:0;width:24px;height:26px}
+.heritage-dot:before{content:"";width:7px;height:7px;border:1px solid var(--green);border-radius:50%;transition:background 180ms}
+.heritage-dot.active:before{background:var(--green)}
+.heritage-play{width:26px}
+.heritage-dot:focus-visible,.heritage-play:focus-visible,.announcement-toggle:focus-visible,.announcement-message a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.announcement.announcement-ticker{padding:0;display:flex;align-items:center;position:relative;overflow:hidden;min-height:36px;letter-spacing:.045em}
+.announcement-window{flex:1;min-width:0;overflow:hidden}
+.announcement-track{display:flex;width:max-content;animation:announcement-scroll 25s linear infinite;will-change:transform}
+.announcement-group{display:flex;flex:0 0 auto;min-width:100vw;justify-content:space-around;align-items:center}
+.announcement-message{display:inline-flex;flex-shrink:0;align-items:center;white-space:nowrap;gap:24px;padding:10px 12px;font-size:12px;line-height:16px}
+.announcement-message a{display:inline-flex;align-items:center;gap:5px;color:inherit}
+.announcement-message a:hover{text-decoration:underline}
+.announcement-separator{opacity:.65}
+.announcement-toggle{flex:0 0 34px;background:var(--green);color:#fff;border:0;border-left:1px solid #ffffff30;height:36px;cursor:pointer;display:grid;place-items:center}
+.announcement-window:hover .announcement-track,.announcement-window:focus-within .announcement-track,.announcement-paused .announcement-track{animation-play-state:paused}
+@keyframes announcement-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:900px){.heritage-carousel-frame{border-width:4px;box-shadow:5px 5px 0 #d7d5c7}}
+@media(max-width:650px){
+  .heritage-carousel-frame{border-width:3px}
+  .heritage-figure .heritage-carousel-footer{margin-top:9px;gap:5px;flex-wrap:wrap}
+  .heritage-slide-caption{font-size:9px}
+  .heritage-dot{width:22px}
+  .announcement-message{font-size:11px;gap:16px;padding:9px 8px}
+  .announcement.announcement-ticker{min-height:34px}
+  .announcement-toggle{height:34px;flex-basis:30px}
+  .announcement-track{animation-duration:27s}
+}
+@media(prefers-reduced-motion:reduce){
+  .heritage-figure .heritage-slide,.heritage-dot:before{transition:none}
+  .announcement-track{animation:none;width:100%;will-change:auto}
+  .announcement-copy,.announcement-duplicate,.announcement-end,.announcement-toggle{display:none}
+  .announcement-group{min-width:0;width:100%;justify-content:center}
+  .announcement-message{flex-wrap:wrap;justify-content:center;white-space:normal;gap:4px 12px;padding:8px 10px;line-height:1.35}
+}

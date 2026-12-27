@@ -4,6 +4,7 @@ import { products } from "./products";
 import { categoryTiles, getCollection, money } from "./collections";
 import ProductCard from "./ProductCard";
 import HeroCarousel from "./HeroCarousel";
+import HeritageCarousel from "./HeritageCarousel";
 
 function Featured({slug,label,title,limit=4}:{slug:string;label?:string;title:string;limit?:number}) {
   const collection=getCollection(slug)!;
@@ -26,10 +27,7 @@ export default function Home(){
           <a className="heritage-story-link" href="#story">Discover Bagru <ArrowRight size={15}/></a>
         </div>
       </div>
-      <figure className="heritage-figure">
-        <img src="/bagru-heritage.webp" alt="Illustration of hands pressing a carved wooden floral block onto cream fabric in a traditional printing workshop" width={1280} height={853} loading="eager" fetchPriority="high" decoding="async"/>
-        <figcaption>Hand block printing · Illustrative craft image</figcaption>
-      </figure>
+      <HeritageCarousel/>
     </section>
     <section className="hero collection-feature" id="featured">
       <div className="hero-copy">

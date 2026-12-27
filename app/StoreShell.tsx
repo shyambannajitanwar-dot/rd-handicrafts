@@ -6,6 +6,7 @@ import { ArrowRight, Heart, ChevronDown, ShoppingBag, Menu, X, MessageCircle } f
 import { products } from "./products";
 import { mixedProducts, money, getCollection, prints } from "./collections";
 import ProductSearch, { matchesProduct } from "./ProductSearch";
+import AnnouncementTicker from "./AnnouncementTicker";
 
 type Store = { wishlist: number[]; toggleWish: (id:number) => void; add: (id:number)=>void };
 const StoreContext = createContext<Store>({wishlist:[],toggleWish:()=>{},add:()=>{}});
@@ -44,7 +45,7 @@ export default function StoreShell({children}:{children:ReactNode}) {
   const close=()=>{setOpenMenu("");setMobileOpen(false);};
   const search=()=>{close();router.push("/collections/all"+(query.trim()?"?q="+encodeURIComponent(query.trim()):""));};
   return <StoreContext.Provider value={{wishlist,toggleWish,add}}>
-    <div className="announcement">Proudly from Bagru, Jaipur · Free delivery across India</div>
+    <AnnouncementTicker/>
     <header className="store-header" onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node|null))setOpenMenu("");}}>
       <div className="store-top">
         <button type="button" className="store-mobile-toggle icon-btn" aria-label={mobileOpen?"Close menu":"Open menu"} aria-expanded={mobileOpen} onClick={()=>{setMobileOpen(v=>!v);setOpenMenu("");}}>{mobileOpen?<X/>:<Menu/>}</button>
