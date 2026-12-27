@@ -3,8 +3,8 @@ import "./globals.css";
 import StoreShell from "./StoreShell";
 
 export const metadata: Metadata = {
-  title: "RD Handicrafts | Hand-Printed Cotton & Maheswari Silk Sarees, Kurtis & Suits",
-  description: "Discover the beauty of Indian hand-printed cotton and Maheswari silk sarees, Bagru short jackets and linen suit sets at RD Handicrafts.",
+  title: "RD Handicrafts | Bagru Hand Block Prints, Jaipur",
+  description: "Explore RD Handicrafts, rooted in Bagru, Jaipur, Rajasthan. Discover hand-printed cotton and Maheswari silk sarees, short jackets and linen suit sets.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

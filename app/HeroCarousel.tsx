@@ -18,6 +18,8 @@ export default function HeroCarousel() {
   const [playing, setPlaying] = useState(true);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const carouselRef = useRef<HTMLDivElement>(null);
   const touchStart = useRef<number | null>(null);
   const swiped = useRef(false);
   const move = (offset: number) => setActive(i => (i + offset + slides.length) % slides.length);
@@ -29,13 +31,21 @@ export default function HeroCarousel() {
     return () => reduced.removeEventListener("change", onChange);
   }, []);
   useEffect(() => {
-    if (!playing || hovered || focused) return;
+    const node = carouselRef.current;
+    if (!node) return;
+    if (!("IntersectionObserver" in window)) { setVisible(true); return; }
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting && entry.intersectionRatio >= 0.35), { threshold: [0, 0.35] });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+  useEffect(() => {
+    if (!playing || hovered || focused || !visible) return;
     const timer = window.setInterval(() => setActive(i => (i + 1) % slides.length), 4500);
     return () => window.clearInterval(timer);
-  }, [playing, hovered, focused, active]);
+  }, [playing, hovered, focused, active, visible]);
 
   return (
-    <div className="hero-carousel" role="region" aria-roledescription="carousel" aria-label="Featured product collections"
+    <div ref={carouselRef} className="hero-carousel" role="region" aria-roledescription="carousel" aria-label="Featured product collections"
       onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
       onFocus={() => setFocused(true)} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocused(false); }}>
       <div className="hero-carousel-frame"
@@ -53,7 +63,7 @@ export default function HeroCarousel() {
               role="group" aria-label={(index + 1) + " of " + slides.length + ": " + slide.title} aria-hidden={active !== index}>
               {slide.products.map((product, i) => <Link key={product.id} className={slide.collage && i === 0 ? "hero-photo hero-lead-photo" : "hero-photo"}
                 href={"/products/" + product.id} tabIndex={active === index ? 0 : -1}>
-                <img src={product.image} alt={product.name} loading={index === 0 ? "eager" : "lazy"} fetchPriority={index === 0 && i === 0 ? "high" : "auto"} decoding="async" draggable={false} />
+                <img src={product.image} alt={product.name} loading="lazy" fetchPriority="auto" decoding="async" draggable={false} />
               </Link>)}
             </div>
           ))}

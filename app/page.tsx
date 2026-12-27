@@ -15,12 +15,28 @@ function Featured({slug,label,title,limit=4}:{slug:string;label?:string;title:st
 }
 export default function Home(){
   return <main>
-    <section className="hero" id="home">
+    <section className="heritage-hero" id="home" aria-labelledby="heritage-title">
+      <div className="heritage-copy">
+        <p className="heritage-location"><span/> BAGRU · JAIPUR · RAJASTHAN</p>
+        <h1 id="heritage-title">From the heart<br className="heritage-break"/> of Bagru.</h1>
+        <p className="heritage-subtitle">A tradition in every print.</p>
+        <p className="heritage-description">Welcome to RD Handicrafts, rooted in Bagru, Jaipur — known for its traditional hand block printing. Celebrate the beauty of Indian textiles, one print at a time.</p>
+        <div className="heritage-actions">
+          <Link className="primary-btn" href="/collections/all">Explore our collections <ArrowRight size={17}/></Link>
+          <a className="heritage-story-link" href="#story">Discover Bagru <ArrowRight size={15}/></a>
+        </div>
+      </div>
+      <figure className="heritage-figure">
+        <img src="/bagru-heritage.webp" alt="Illustration of hands pressing a carved wooden floral block onto cream fabric in a traditional printing workshop" width={1280} height={853} loading="eager" fetchPriority="high" decoding="async"/>
+        <figcaption>Hand block printing · Illustrative craft image</figcaption>
+      </figure>
+    </section>
+    <section className="hero collection-feature" id="featured">
       <div className="hero-copy">
-        <p className="eyebrow"><span/> ROOTED IN TRADITION, MADE FOR TODAY</p>
-        <h1>Wear a story.<br/><em>Feel the craft.</em></h1>
-        <p className="hero-text">Celebrate the beauty of Indian hand-printed cotton and Maheswari silk sarees, short jackets and linen suits — thoughtfully curated for the moments that matter and the everyday in between.</p>
-        <Link className="primary-btn" href="/collections/all">Explore the collection <ArrowRight size={17}/></Link>
+        <p className="eyebrow">DISCOVER OUR COLLECTIONS</p>
+        <h2>Wear a story.<br/><em>Feel the craft.</em></h2>
+        <p className="hero-text">Explore hand-printed cotton and Maheswari silk sarees, short jackets and linen suit sets, beautifully curated for every occasion.</p>
+        <a className="primary-btn" href="#shop">Shop by category <ArrowRight size={17}/></a>
       </div>
       <HeroCarousel/>
     </section>
@@ -44,7 +60,7 @@ export default function Home(){
     <div className="shop-all-cta"><Link href="/collections/all" className="primary-btn">Shop all {products.length} products <ArrowRight size={17}/></Link></div>
     <section className="story-section" id="story">
       <div className="story-image"/>
-      <div className="story-copy"><h2>Tradition is not just worn.<br/><em>It is carried forward.</em></h2><p>We believe every print carries a little piece of India's rich textile story. RD Handicrafts brings traditional hand-printed textiles into a modern wardrobe — celebrating colour, craft and individuality.</p><a href="#contact" className="text-link">Get to know us <ArrowRight size={16}/></a></div>
+      <div className="story-copy bagru-story-copy"><p className="eyebrow">OUR ROOTS · BAGRU, JAIPUR</p><h2>Bagru ki Kahani.<br/><em>Tradition in every print.</em></h2><p>In Bagru, hand block printing is a cherished textile tradition. Carefully carved wooden blocks are pressed onto fabric, creating repeating motifs with a distinctive handmade character.</p><p>RD Handicrafts is rooted in Bagru, Jaipur. Our collections celebrate this rich heritage of print, colour and craftsmanship, bringing traditional textiles into a modern wardrobe.</p><a href="#contact" className="text-link">Get to know us <ArrowRight size={16}/></a></div>
     </section>
     <section className="newsletter"><h2>Need help choosing?</h2><p>We're here to help you find a beautiful design. Ask us about fabrics, sizes and orders.</p><a href="https://wa.me/919950448001" target="_blank" rel="noreferrer" className="primary-btn">Chat on WhatsApp <ArrowRight size={17}/></a></section>
   </main>;

@@ -44,7 +44,7 @@ export default function StoreShell({children}:{children:ReactNode}) {
   const close=()=>{setOpenMenu("");setMobileOpen(false);};
   const search=()=>{close();router.push("/collections/all"+(query.trim()?"?q="+encodeURIComponent(query.trim()):""));};
   return <StoreContext.Provider value={{wishlist,toggleWish,add}}>
-    <div className="announcement">Free delivery across India · Hand-printed Indian textiles</div>
+    <div className="announcement">Proudly from Bagru, Jaipur · Free delivery across India</div>
     <header className="store-header" onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node|null))setOpenMenu("");}}>
       <div className="store-top">
         <button type="button" className="store-mobile-toggle icon-btn" aria-label={mobileOpen?"Close menu":"Open menu"} aria-expanded={mobileOpen} onClick={()=>{setMobileOpen(v=>!v);setOpenMenu("");}}>{mobileOpen?<X/>:<Menu/>}</button>
@@ -84,7 +84,7 @@ export default function StoreShell({children}:{children:ReactNode}) {
                 <small>INDIAN HAND-PRINTED ELEGANCE</small>
               </span>
             </a>
-            <p>Celebrating Indian prints, colour and timeless style.</p>
+            <p>Rooted in Bagru, Jaipur. Celebrating Indian prints, colour and timeless style.</p>
           </div>
 
           <div>
@@ -102,7 +102,7 @@ export default function StoreShell({children}:{children:ReactNode}) {
             <h4>GET IN TOUCH</h4>
             <a href="https://wa.me/919950448001" target="_blank" rel="noreferrer">WhatsApp: +91 99504 48001</a>
             <a href="mailto:rahuldevpandit61@gmail.com">rahuldevpandit61@gmail.com</a>
-            <p>India</p>
+            <p>Bagru, Jaipur, Rajasthan, India</p>
           </div>
 
           <div>
