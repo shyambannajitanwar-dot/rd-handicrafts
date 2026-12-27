@@ -60,6 +60,6 @@ export default function Home(){
       <div className="story-image"/>
       <div className="story-copy bagru-story-copy"><p className="eyebrow">OUR ROOTS · BAGRU, JAIPUR</p><h2>Bagru ki Kahani.<br/><em>Tradition in every print.</em></h2><p>In Bagru, hand block printing is a cherished textile tradition. Carefully carved wooden blocks are pressed onto fabric, creating repeating motifs with a distinctive handmade character.</p><p>RD Handicrafts is rooted in Bagru, Jaipur. Our collections celebrate this rich heritage of print, colour and craftsmanship, bringing traditional textiles into a modern wardrobe.</p><a href="#contact" className="text-link">Get to know us <ArrowRight size={16}/></a></div>
     </section>
-    <section className="newsletter"><h2>Need help choosing?</h2><p>We're here to help you find a beautiful design. Ask us about fabrics, sizes and orders.</p><a href="https://wa.me/919950448001" target="_blank" rel="noreferrer" className="primary-btn">Chat on WhatsApp <ArrowRight size={17}/></a></section>
+    <section className="newsletter"><h2>Need help choosing?</h2><p>We're here to help you find a beautiful design. Ask us about fabrics, sizes and orders.</p><a href="https://wa.me/918932071373" target="_blank" rel="noreferrer" className="primary-btn">Chat on WhatsApp <ArrowRight size={17}/></a></section>
   </main>;
 }

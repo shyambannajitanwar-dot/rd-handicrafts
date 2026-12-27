@@ -101,14 +101,14 @@ export default function StoreShell({children}:{children:ReactNode}) {
 
           <div>
             <h4>GET IN TOUCH</h4>
-            <a href="https://wa.me/919950448001" target="_blank" rel="noreferrer">WhatsApp: +91 99504 48001</a>
+            <a href="https://wa.me/918932071373" target="_blank" rel="noreferrer">WhatsApp: +91 89320 71373</a>
             <a href="mailto:rahuldevpandit61@gmail.com">rahuldevpandit61@gmail.com</a>
             <p>Bagru, Jaipur, Rajasthan, India</p>
           </div>
 
           <div>
             <h4>CUSTOMER CARE</h4>
-            <a href="https://wa.me/919950448001" target="_blank" rel="noreferrer">Shipping &amp; order help</a>
+            <a href="https://wa.me/918932071373" target="_blank" rel="noreferrer">Shipping &amp; order help</a>
           </div>
         </div>
 
@@ -119,14 +119,14 @@ export default function StoreShell({children}:{children:ReactNode}) {
       </footer>
 
 
-    <a className="floating-whatsapp" href="https://wa.me/919950448001" target="_blank" rel="noreferrer" aria-label="Contact RD Handicrafts on WhatsApp"><MessageCircle size={23}/></a>
+    <a className="floating-whatsapp" href="https://wa.me/918932071373" target="_blank" rel="noreferrer" aria-label="Contact RD Handicrafts on WhatsApp"><MessageCircle size={23}/></a>
     {notice&&<div className="toast" role="status">{notice} ✓</div>}
     {cartOpen&&<div className="overlay" onClick={()=>setCartOpen(false)}>
       <aside className="cart-drawer" aria-label="Shopping bag" role="dialog" aria-modal="true" onClick={e=>e.stopPropagation()}>
         <div className="cart-head"><h2>Your bag ({cart.length})</h2><button className="icon-btn" aria-label="Close bag" onClick={()=>setCartOpen(false)}><X/></button></div>
         {cartProducts.length?<><div className="cart-items">{cartProducts.map((p,i)=><div className="cart-item" key={p.id+"-"+i}><Link href={"/products/"+p.id} onClick={()=>setCartOpen(false)}><img src={p.image} alt={p.name}/></Link><div><b>{p.name}</b><p>{money(p.price)}</p><button onClick={()=>setCart(v=>v.filter((_,j)=>j!==i))}>Remove</button></div></div>)}</div>
           <div className="cart-total"><span>Subtotal</span><b>{money(total)}</b></div><p className="cart-hint">Free delivery on listed products. Confirm final details on WhatsApp.</p>
-          <a className="primary-btn checkout" href={"https://wa.me/919950448001?text="+encodeURIComponent("Hello RD Handicrafts! I'd like to order: "+cartProducts.map(p=>p.name).join(", ")+". Total: "+money(total)+". Delivery: FREE")} target="_blank" rel="noreferrer">Enquire on WhatsApp <ArrowRight size={17}/></a></>:<div className="empty-cart"><ShoppingBag size={34}/><p>Your bag is waiting for something beautiful.</p><Link href="/collections/all" className="primary-btn" onClick={()=>setCartOpen(false)}>Explore products</Link></div>}
+          <a className="primary-btn checkout" href={"https://wa.me/918932071373?text="+encodeURIComponent("Hello RD Handicrafts! I'd like to order: "+cartProducts.map(p=>p.name).join(", ")+". Total: "+money(total)+". Delivery: FREE")} target="_blank" rel="noreferrer">Enquire on WhatsApp <ArrowRight size={17}/></a></>:<div className="empty-cart"><ShoppingBag size={34}/><p>Your bag is waiting for something beautiful.</p><Link href="/collections/all" className="primary-btn" onClick={()=>setCartOpen(false)}>Explore products</Link></div>}
       </aside>
     </div>}
   </StoreContext.Provider>;

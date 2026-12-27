@@ -191,7 +191,7 @@ Please share order details.`
           </p>
 
           <a
-            href={`https://wa.me/919950448001?text=${message}`}
+            href={`https://wa.me/918932071373?text=${message}`}
             target="_blank"
             rel="noreferrer"
             style={{

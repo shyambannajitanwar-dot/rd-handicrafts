@@ -52,7 +52,7 @@ export default function KurtiDetails({ product }: { product: Product }) {
           </div>
           <p className="kurti-hint">{variant.sizes ? "Available sizes shown for this design." : "Size availability will be confirmed on WhatsApp."}</p>
         </div>
-        {size ? <a className="kurti-order" target="_blank" rel="noreferrer" href={"https://wa.me/919950448001?text=" + encodeURIComponent(message)}><MessageCircle size={20} /> Order on WhatsApp</a> : <button className="kurti-order" disabled type="button"><MessageCircle size={20} /> Select a size to order</button>}
+        {size ? <a className="kurti-order" target="_blank" rel="noreferrer" href={"https://wa.me/918932071373?text=" + encodeURIComponent(message)}><MessageCircle size={20} /> Order on WhatsApp</a> : <button className="kurti-order" disabled type="button"><MessageCircle size={20} /> Select a size to order</button>}
         <DetailActions product={product}/>
         <section className="kurti-description">
           <h2>Product details</h2>

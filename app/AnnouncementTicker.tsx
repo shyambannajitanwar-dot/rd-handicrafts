@@ -7,7 +7,7 @@ function AnnouncementMessage({ duplicate = false }: { duplicate?: boolean }) {
   return <span className={"announcement-message" + (duplicate ? " announcement-duplicate" : "")} aria-hidden={duplicate || undefined}>
     <span>Proudly from Bagru, Jaipur, Rajasthan</span><span aria-hidden="true" className="announcement-separator">·</span>
     <span>Free delivery across India</span><span aria-hidden="true" className="announcement-separator">·</span>
-    <a href="https://wa.me/919950448001" target="_blank" rel="noreferrer" tabIndex={duplicate ? -1 : 0}><MessageCircle size={14} aria-hidden="true"/> WhatsApp: +91 99504 48001</a><span aria-hidden="true" className="announcement-separator announcement-end">·</span>
+    <a href="https://wa.me/918932071373" target="_blank" rel="noreferrer" tabIndex={duplicate ? -1 : 0}><MessageCircle size={14} aria-hidden="true"/> WhatsApp: +91 89320 71373</a><span aria-hidden="true" className="announcement-separator announcement-end">·</span>
   </span>;
 }
 
