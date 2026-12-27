@@ -116,6 +116,10 @@ export default function StoreShell({children}:{children:ReactNode}) {
           <span>© 2026 RD Handicrafts. All rights reserved.</span>
           <span>Made with love for Indian craft.</span>
         </div>
+        <div style={{textAlign:"center",paddingTop:18,fontSize:11,lineHeight:1.8,color:"#e0dfd4"}}>
+          <div>Website developed by khemraj.mardan</div>
+          <div>Developer contact: <a href="mailto:khemrajmardan@gmail.com">khemrajmardan@gmail.com</a></div>
+        </div>
       </footer>
 
 
