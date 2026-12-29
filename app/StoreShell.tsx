@@ -2,7 +2,7 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
-import { ArrowRight, Heart, ChevronDown, ShoppingBag, Menu, X, MessageCircle } from "lucide-react";
+import { ArrowRight, Heart, ChevronDown, ShoppingBag, Menu, X, MessageCircle, UserRound } from "lucide-react";
 import { products } from "./products";
 import { mixedProducts, money, getCollection, prints } from "./collections";
 import ProductSearch, { matchesProduct } from "./ProductSearch";
@@ -52,6 +52,7 @@ export default function StoreShell({children}:{children:ReactNode}) {
         <Link href="/" className="brand store-brand" onClick={close}><img src="/rd-handicrafts-logo.png" alt="RD Handicrafts" width="65" height="65"/><span>HANDICRAFTS<small>INDIAN HAND-PRINTED ELEGANCE</small></span></Link>
         <div className="store-actions">
           <ProductSearch query={query} onQueryChange={v=>{setQuery(v);close();}} results={results} onSubmitSearch={search}/>
+          <Link href="/account" className="store-action" aria-label="My account" title="My account" onClick={close}><UserRound size={21}/></Link>
           <Link href="/collections/wishlist" className="store-action" aria-label={"Wishlist ("+wishlist.length+")"} onClick={close}><Heart size={21}/>{wishlist.length>0&&<b>{wishlist.length}</b>}</Link>
           <button className="store-action" type="button" onClick={()=>{close();setCartOpen(true);}} aria-label={"Open shopping bag ("+cart.length+")"}><ShoppingBag size={21}/><b>{cart.length}</b></button>
         </div>
@@ -108,6 +109,7 @@ export default function StoreShell({children}:{children:ReactNode}) {
 
           <div>
             <h4>CUSTOMER CARE</h4>
+            <Link href="/account">My account</Link>
             <a href="https://wa.me/918932071373" target="_blank" rel="noreferrer">Shipping &amp; order help</a>
           </div>
         </div>

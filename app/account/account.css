@@ -1,0 +1,24 @@
+.account-main{max-width:1120px;margin:auto;padding:34px 5% 70px;color:var(--ink)}
+.account-back{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--green);margin-bottom:22px}
+.account-layout{display:grid;grid-template-columns:1fr 1fr;min-height:610px;border:1px solid #deded0;background:#fffdfa;border-radius:14px;overflow:hidden;box-shadow:0 12px 45px #344b3b0b}
+.account-art{position:relative;overflow:hidden;background:#344b3b;min-height:100%;display:flex;align-items:flex-end}
+.account-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 50%;opacity:.84}
+.account-art:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#243d2ee8 0%,#243d2e15 70%)}
+.account-art>div{position:relative;z-index:1;color:#fff;padding:38px}
+.account-art p{letter-spacing:.17em;font-size:10px;font-weight:700}
+.account-art h2{font:normal clamp(27px,3.3vw,44px)/1.14 Georgia,serif;margin:13px 0}
+.account-card{padding:40px clamp(25px,4vw,54px);display:flex;flex-direction:column;justify-content:center;gap:17px}
+.account-heading{text-align:center}.account-heading h1{font:normal 35px/1.18 Georgia,serif;margin:12px 0;color:#344b3b}.account-heading p{font-size:13px;color:var(--muted);line-height:1.5;margin:0}
+.account-icon{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#e8ece2;color:#344b3b}
+.account-tabs{display:grid;grid-template-columns:1fr 1fr;background:#f1f1e9;padding:4px;border-radius:7px;gap:4px}.account-tabs button{border:0;background:transparent;padding:12px;color:#526b4d;font-weight:600;font-size:13px;cursor:pointer;border-radius:5px}.account-tabs .active{background:#fff;color:#344b3b;box-shadow:0 1px 5px #344b3b15}
+.account-form{display:grid;gap:13px}.account-form label{display:grid;gap:7px;font-size:12px;font-weight:600;color:#344b3b}
+.account-form input{width:100%;border:1px solid #d8dbcf;border-radius:6px;padding:13px 12px;background:white;color:var(--ink);font-size:14px;min-width:0}.account-password{position:relative}.account-password input{padding-right:44px}.account-password button{position:absolute;right:5px;top:4px;bottom:4px;background:none;border:none;color:#526b4d;padding:8px;cursor:pointer}
+.account-primary,.account-secondary{width:100%;border:1px solid #344b3b;border-radius:6px;padding:14px;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:14px;cursor:pointer;min-height:46px}
+.account-primary{background:#344b3b;color:white}.account-secondary{background:#fff;color:#344b3b;border-color:#d8dbcf}.account-card button:disabled,.account-form input:disabled{opacity:.55;cursor:not-allowed}.account-card :focus-visible{outline:2px solid #526b4d;outline-offset:3px}
+.account-link{background:none;border:0;color:#526b4d;text-decoration:underline;cursor:pointer;padding:0;font-size:12px;font-weight:600}.account-forgot{justify-self:end}
+.account-divider{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px}.account-divider:before,.account-divider:after{content:"";height:1px;background:#e4e6dc;flex:1}
+.account-google{font-weight:bold;font-size:19px;color:#4285f4}.account-help{font-size:12px;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:6px;margin:5px 0 0;flex-wrap:wrap}.account-help a{color:#344b3b;text-decoration:underline}
+.account-notice,.account-error{font-size:12px;padding:11px 13px;line-height:1.6;border-radius:5px;margin:0}.account-notice{background:#edf0e7;color:#344b3b}.account-error{background:#f9e9e4;color:#873d2b}
+.account-profile{display:grid;gap:14px}.account-profile-info,.account-tile{display:flex;align-items:center;gap:14px;padding:15px;border-radius:7px;border:1px solid #e2e4d9;color:#344b3b}.account-profile-info div{min-width:0;overflow-wrap:anywhere}.account-profile-info p{font-size:13px;margin:5px 0 0;color:var(--muted)}.account-tile span{display:grid;gap:5px}.account-tile small{font-size:11px;color:var(--muted)}.account-tile strong{font-size:14px}.account-verified{display:flex;align-items:center;gap:6px;font-size:12px;color:#526b4d}
+@media(max-width:760px){.account-main{padding:22px 4% 40px}.account-layout{grid-template-columns:1fr;min-height:0}.account-art{min-height:190px}.account-art>div{padding:20px 25px}.account-art h2{font-size:28px;margin:8px 0}.account-card{padding:28px 22px}.account-heading h1{font-size:30px}}
+@media(max-width:380px){.store-actions{gap:6px!important}.store-brand{letter-spacing:0!important}.store-brand img{width:34px!important;height:34px!important}.store-action svg{width:18px}}
