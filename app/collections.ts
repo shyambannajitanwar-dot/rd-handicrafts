@@ -28,19 +28,23 @@ export const priceBands = [
   { label: "₹2,000 and above", min: 2000, max: Infinity },
 ];
 
+export function mixProducts(products: Product[]) {
 const groups = [
   products.filter(p => collectionOf(p) === "cotton-sarees"),
   products.filter(p => collectionOf(p) === "linen-suits"),
   products.filter(p => collectionOf(p) === "maheswari-silk-sarees"),
   products.filter(p => collectionOf(p) === "short-kurtis"),
 ];
-export const mixedProducts: Product[] = [];
+const mixedProducts: Product[] = [];
 while (groups.some(g => g.length)) {
   for (const i of [0,1,2,3,0,1,0,2,0,1,0]) {
     const p = groups[i].shift();
     if (p) mixedProducts.push(p);
   }
 }
+return mixedProducts;
+}
+export const mixedProducts = mixProducts(products);
 type Collection = { slug: string; title: string; description: string; test: (p: Product) => boolean; imageId?: number };
 export const collections: Collection[] = [
   {slug:"all",title:"All Products",description:"Explore the entire RD Handicrafts collection.",test:() => true},
@@ -57,3 +61,4 @@ export const collections: Collection[] = [
 ];
 export const getCollection = (slug: string) => collections.find(c => c.slug === slug);
 export const categoryTiles = ["cotton-sarees","maheswari-silk-sarees","short-kurtis","linen-suits"].map(slug => getCollection(slug)!);
+

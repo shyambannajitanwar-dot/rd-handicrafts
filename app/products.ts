@@ -22,6 +22,8 @@ export type Product = {
   tag: string;
   description: string;
   variants?: ProductVariant[];
+  images?: string[];
+  customDescription?: boolean;
   sareeType?: "Maheswari Silk";
 };
 
@@ -220,3 +222,4 @@ export const products: Product[] = [
   {"id":106,"name":"Midnight Blue & Plum Floral Medallion Hand Block Printed Maheswari Silk Saree","category":"Sarees","sareeType":"Maheswari Silk","price":2499,"oldPrice":3199,"image":"/silk-sarees/silk-19.jpeg","tag":"New Arrival","description":"New arrival: pure hand block printed Maheswari silk saree with blouse. Quality: silk by silk. Size: 6.5 metres including blouse. Approximate weight: 470 grams. Fixed price ₹2,499 with free delivery."},
   {"id":107,"name":"Plum & Olive Elephant Motif Hand Block Printed Maheswari Silk Saree","category":"Sarees","sareeType":"Maheswari Silk","price":2499,"oldPrice":3199,"image":"/silk-sarees/silk-20.jpeg","tag":"New Arrival","description":"New arrival: pure hand block printed Maheswari silk saree with blouse. Quality: silk by silk. Size: 6.5 metres including blouse. Approximate weight: 470 grams. Fixed price ₹2,499 with free delivery."},
 ];
+

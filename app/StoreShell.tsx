@@ -3,13 +3,13 @@ import { createContext, useContext, useEffect, useMemo, useState, type ReactNode
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import { ArrowRight, Heart, ChevronDown, ShoppingBag, Menu, X, MessageCircle, UserRound, Home, LayoutGrid } from "lucide-react";
-import { products } from "./products";
-import { mixedProducts, money, getCollection, prints } from "./collections";
+import { type Product, products as originalProducts } from "./products";
+import { mixProducts, money, getCollection, prints } from "./collections";
 import ProductSearch, { matchesProduct } from "./ProductSearch";
 import AnnouncementTicker from "./AnnouncementTicker";
 
-type Store = { wishlist: number[]; toggleWish: (id:number) => void; add: (id:number)=>void };
-const StoreContext = createContext<Store>({wishlist:[],toggleWish:()=>{},add:()=>{}});
+type Store = { products: Product[]; wishlist: number[]; toggleWish: (id:number) => void; add: (id:number)=>void };
+const StoreContext = createContext<Store>({products:originalProducts,wishlist:[],toggleWish:()=>{},add:()=>{}});
 export const useStore = () => useContext(StoreContext);
 const menu = [
   {title:"Sarees",slugs:["sarees","cotton-sarees","maheswari-silk-sarees"]},
@@ -17,11 +17,11 @@ const menu = [
   {title:"Suits",slugs:["suits","linen-suits"]},
   {title:"Shop by Print",slugs:prints.map(p=>p.slug)}
 ];
-function readIds(key: string): number[] {
+function readIds(key: string,products:Product[]): number[] {
   try { const value: unknown = JSON.parse(localStorage.getItem(key) ?? "[]"); return Array.isArray(value) ? value.filter((id): id is number => typeof id === "number" && products.some(p=>p.id===id)) : []; }
   catch { return []; }
 }
-export default function StoreShell({children}:{children:ReactNode}) {
+export default function StoreShell({children,products}:{children:ReactNode;products:Product[]}) {
   const [cart,setCart]=useState<number[]>([]);
   const [wishlist,setWishlist]=useState<number[]>([]);
   const [loaded,setLoaded]=useState(false);
@@ -32,19 +32,21 @@ export default function StoreShell({children}:{children:ReactNode}) {
   const [notice,setNotice]=useState("");
   const router=useRouter();
   const path=usePathname();
-  useEffect(()=>{setCart(readIds("rd-cart"));setWishlist(readIds("rd-wishlist"));setLoaded(true);},[]);
+  useEffect(()=>{setCart(readIds("rd-cart",products));setWishlist(readIds("rd-wishlist",products));setLoaded(true);},[]);
   useEffect(()=>{if(loaded){try{localStorage.setItem("rd-cart",JSON.stringify(cart));localStorage.setItem("rd-wishlist",JSON.stringify(wishlist));}catch{}}},[cart,wishlist,loaded]);
   useEffect(()=>{setOpenMenu("");setMobileOpen(false);setQuery("");},[path]);
   useEffect(()=>{if(!notice)return;const timer=setTimeout(()=>setNotice(""),1700);return()=>clearTimeout(timer);},[notice]);
   useEffect(()=>{const close=(e:KeyboardEvent)=>{if(e.key==="Escape"){setOpenMenu("");setMobileOpen(false);setCartOpen(false);}};window.addEventListener("keydown",close);return()=>window.removeEventListener("keydown",close);},[]);
-  const results=useMemo(()=>mixedProducts.filter(p=>matchesProduct(p,query)),[query]);
-  const cartProducts=cart.map(id=>products.find(p=>p.id===id)!).filter(Boolean);
+  const results=useMemo(()=>mixProducts(products).filter(p=>matchesProduct(p,query)),[query,products]);
+  const cartEntries=cart.flatMap((id,index)=>{const p=products.find(p=>p.id===id);return p?[{p,index}]:[]});
+  const cartProducts=cartEntries.map(e=>e.p);
   const total=cartProducts.reduce((s,p)=>s+p.price,0);
   const add=(id:number)=>{setCart(v=>[...v,id]);setNotice("Added to your bag");};
   const toggleWish=(id:number)=>setWishlist(v=>v.includes(id)?v.filter(x=>x!==id):[...v,id]);
   const close=()=>{setOpenMenu("");setMobileOpen(false);};
   const search=()=>{close();router.push("/collections/all"+(query.trim()?"?q="+encodeURIComponent(query.trim()):""));};
-  return <StoreContext.Provider value={{wishlist,toggleWish,add}}>
+  if(path.startsWith("/admin"))return <>{children}</>;
+  return <StoreContext.Provider value={{products,wishlist,toggleWish,add}}>
     <AnnouncementTicker/>
     <header className="store-header" onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node|null))setOpenMenu("");}}>
       <div className="store-top">
@@ -137,10 +139,11 @@ export default function StoreShell({children}:{children:ReactNode}) {
     {cartOpen&&<div className="overlay" onClick={()=>setCartOpen(false)}>
       <aside className="cart-drawer" aria-label="Shopping bag" role="dialog" aria-modal="true" onClick={e=>e.stopPropagation()}>
         <div className="cart-head"><h2>Your bag ({cart.length})</h2><button className="icon-btn" aria-label="Close bag" onClick={()=>setCartOpen(false)}><X/></button></div>
-        {cartProducts.length?<><div className="cart-items">{cartProducts.map((p,i)=><div className="cart-item" key={p.id+"-"+i}><Link href={"/products/"+p.id} onClick={()=>setCartOpen(false)}><img src={p.image} alt={p.name}/></Link><div><b>{p.name}</b><p>{money(p.price)}</p><button onClick={()=>setCart(v=>v.filter((_,j)=>j!==i))}>Remove</button></div></div>)}</div>
+        {cartProducts.length?<><div className="cart-items">{cartEntries.map(({p,index:i})=><div className="cart-item" key={p.id+"-"+i}><Link href={"/products/"+p.id} onClick={()=>setCartOpen(false)}><img src={p.image} alt={p.name}/></Link><div><b>{p.name}</b><p>{money(p.price)}</p><button onClick={()=>setCart(v=>v.filter((_,j)=>j!==i))}>Remove</button></div></div>)}</div>
           <div className="cart-total"><span>Subtotal</span><b>{money(total)}</b></div><p className="cart-hint">Free delivery on listed products. Confirm final details on WhatsApp.</p>
           <a className="primary-btn checkout" href={"https://wa.me/918932071373?text="+encodeURIComponent("Hello RD Handicrafts! I'd like to order: "+cartProducts.map(p=>p.name).join(", ")+". Total: "+money(total)+". Delivery: FREE")} target="_blank" rel="noreferrer">Enquire on WhatsApp <ArrowRight size={17}/></a></>:<div className="empty-cart"><ShoppingBag size={34}/><p>Your bag is waiting for something beautiful.</p><Link href="/collections/all" className="primary-btn" onClick={()=>setCartOpen(false)}>Explore products</Link></div>}
       </aside>
     </div>}
   </StoreContext.Provider>;
 }
+

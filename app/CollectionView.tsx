@@ -2,8 +2,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, SlidersHorizontal, X, ChevronRight } from "lucide-react";
-import { products } from "./products";
-import { categoryTiles, collections, getCollection, mixedProducts, fabricOf, colours, prints, priceBands, matchesColour } from "./collections";
+import { categoryTiles, collections, getCollection, mixProducts, fabricOf, colours, prints, priceBands, matchesColour } from "./collections";
 import { matchesProduct } from "./ProductSearch";
 import ProductCard from "./ProductCard";
 import { useStore } from "./StoreShell";
@@ -11,7 +10,7 @@ import { useStore } from "./StoreShell";
 const PAGE_SIZE=24;
 export default function CollectionView({slug,query}:{slug:string;query:string}) {
   const collection=getCollection(slug)!;
-  const {wishlist}=useStore();
+  const {wishlist,products}=useStore();
   const [sort,setSort]=useState("featured");
   const [selectedColours,setColours]=useState<string[]>([]);
   const [selectedFabrics,setFabrics]=useState<string[]>([]);
@@ -19,7 +18,7 @@ export default function CollectionView({slug,query}:{slug:string;query:string}) 
   const [selectedPrices,setPrices]=useState<string[]>([]);
   const [limit,setLimit]=useState(PAGE_SIZE);
   const [filterOpen,setFilterOpen]=useState(false);
-  const base=useMemo(()=>(slug==="all"?mixedProducts:products).filter(p=>collection.test(p)&&matchesProduct(p,query)&&(slug!=="wishlist"||wishlist.includes(p.id))),[collection,slug,query,wishlist]);
+  const base=useMemo(()=>(slug==="all"?mixProducts(products):products).filter(p=>collection.test(p)&&matchesProduct(p,query)&&(slug!=="wishlist"||wishlist.includes(p.id))),[collection,slug,query,wishlist,products]);
   const fabrics=Array.from(new Set(base.map(fabricOf)));
   const colourOptions=colours.filter(c=>base.some(p=>matchesColour(p,c.label)));
   const printOptions=prints.filter(pr=>base.some(pr.test));
@@ -66,3 +65,4 @@ export default function CollectionView({slug,query}:{slug:string;query:string}) 
     </div>
   </main>;
 }
+

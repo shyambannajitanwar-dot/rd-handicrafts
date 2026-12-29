@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
-import { products, type Product } from "./products";
+import { type Product } from "./products";
 
 const slides = [
   { title: "Discover our hand-printed collections", ids: [6, 91, 58, 54, 90], collage: true },
@@ -11,9 +11,10 @@ const slides = [
   { title: "Linen suit sets", ids: [67, 82], collage: false },
   { title: "Winter short jackets", ids: [54, 55], collage: false },
   { title: "Everyday cotton sarees", ids: [3, 46], collage: false },
-].map(slide => ({ ...slide, products: slide.ids.map(id => products.find(p => p.id === id)).filter((p): p is Product => Boolean(p)) }));
+];
 
-export default function HeroCarousel() {
+export default function HeroCarousel({products}:{products:Product[]}) {
+  const slideData=slides.map(slide=>({...slide,products:slide.ids.map(id=>products.find(p=>p.id===id)).filter((p):p is Product=>Boolean(p))}));
   const [active, setActive] = useState(0);
   const [playing, setPlaying] = useState(true);
   const [hovered, setHovered] = useState(false);
@@ -58,7 +59,7 @@ export default function HeroCarousel() {
         }}
         onClickCapture={e => { if (swiped.current) { e.preventDefault(); swiped.current = false; } }}>
         <div className="hero-slides" style={{transform: "translateX(-" + active * 100 + "%)"}}>
-          {slides.map((slide, index) => (
+          {slideData.map((slide, index) => (
             <div key={slide.title} className={slide.collage ? "hero-slide hero-collage" : "hero-slide hero-pair"}
               role="group" aria-label={(index + 1) + " of " + slides.length + ": " + slide.title} aria-hidden={active !== index}>
               {slide.products.map((product, i) => <Link key={product.id} className={slide.collage && i === 0 ? "hero-photo hero-lead-photo" : "hero-photo"}
@@ -81,3 +82,4 @@ export default function HeroCarousel() {
     </div>
   );
 }
+

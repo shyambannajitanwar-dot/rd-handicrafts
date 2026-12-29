@@ -1,5 +1,5 @@
 
-import { products } from "../../products";
+import { getProducts } from "../../catalog-server";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import KurtiDetails from "../../KurtiDetails";
@@ -16,7 +16,7 @@ export default async function ProductPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const product = products.find((p) => p.id === Number(id));
+  const product = (await getProducts()).find((p) => p.id === Number(id));
 
   if (!product) notFound();
   if (product.category === "Short Kurtis" && product.variants?.length) return <><KurtiDetails product={product} /><CustomerReviews product={product}/><RelatedProducts id={product.id}/></>;
@@ -48,7 +48,7 @@ export default async function ProductPage({
         alignItems: "start"
       }}>
         <div>
-          <ProductGallery name={product.name} slides={[{src:product.image,label:"Product photo"}]} thumbnails />
+          <ProductGallery name={product.name} slides={(product.images?.length?product.images:[product.image]).map((src,i)=>({src,label:"Product photo "+(i+1)}))} thumbnails />
         </div>
 
         <div>
@@ -110,7 +110,7 @@ export default async function ProductPage({
               Product Description
             </h2>
 
-            {isSilkSaree ? <>
+            {product.customDescription ? <p style={{whiteSpace:"pre-wrap",lineHeight:1.8}}>{product.description}</p> : isSilkSaree ? <>
               <p style={{ color: "var(--green)", fontSize: 13, fontWeight: 700, letterSpacing: 1 }}>NEW ARRIVAL</p>
               <p style={{ lineHeight: 1.8, margin: "8px 0" }}>Pure hand block printed Maheswari silk saree with blouse.</p>
               <dl className="silk-specs">
@@ -119,7 +119,7 @@ export default async function ProductPage({
                 <div><dt>Approx. weight</dt><dd>470 grams</dd></div>
                 <div><dt>Print</dt><dd>Pure hand block</dd></div>
               </dl>
-              <p style={{ lineHeight: 1.8, margin: "12px 0 0", fontWeight: 600 }}>Fixed price ₹2,499 · Free delivery</p>
+              <p style={{ lineHeight: 1.8, margin: "12px 0 0", fontWeight: 600 }}>Fixed price ₹{product.price.toLocaleString("en-IN")} · Free delivery</p>
             </> : isSaree ? <>
             <p style={{ lineHeight: 1.8, margin: "8px 0" }}>
               Cotton saree with blouse.
@@ -181,3 +181,4 @@ export default async function ProductPage({
     </main><CustomerReviews product={product}/><RelatedProducts id={product.id}/></>
   );
 }
+
