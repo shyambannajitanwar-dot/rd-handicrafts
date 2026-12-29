@@ -1,10 +1,11 @@
 "use client";
 import Link from "next/link";
-import { Heart, ArrowRight, Plus } from "lucide-react";
+import { Heart, ArrowRight, Plus, MessageCircle } from "lucide-react";
 import ProductGallery from "./ProductGallery";
 import { type Product } from "./products";
 import { fabricOf, money } from "./collections";
 import { useStore } from "./StoreShell";
+import { buyNowUrl } from "./order";
 
 export default function ProductCard({product:p}:{product:Product}) {
   const {wishlist,toggleWish,add}=useStore();
@@ -20,6 +21,6 @@ export default function ProductCard({product:p}:{product:Product}) {
       <div><p className="product-material">{fabricOf(p)}{p.variants?" · "+p.variants.length+" designs":""}</p><h3><Link href={"/products/"+p.id}>{p.name}</Link></h3></div>
       <div className="price">{money(p.price)}{p.oldPrice>p.price&&<del>{money(p.oldPrice)}</del>}</div>
     </div>
-    {p.variants?<Link className="quick-add choose-variant" href={"/products/"+p.id}>Choose design & size <ArrowRight size={15}/></Link>:<button type="button" className="quick-add" onClick={()=>add(p.id)}>Add to bag <Plus size={16}/></button>}
+    {p.variants?<Link className="card-buy card-buy-variant" href={"/products/"+p.id}>Buy now · choose size <ArrowRight size={15}/></Link>:<div className="card-purchase-actions"><button type="button" className="card-bag" onClick={()=>add(p.id)} aria-label={"Add "+p.name+" to bag"}><Plus size={15}/> <span>Add to bag</span></button><a className="card-buy" href={buyNowUrl(p)} target="_blank" rel="noreferrer" aria-label={"Buy "+p.name+" now on WhatsApp"}><MessageCircle size={15}/> Buy now</a></div>}
   </article>;
 }

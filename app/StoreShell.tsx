@@ -2,7 +2,7 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
-import { ArrowRight, Heart, ChevronDown, ShoppingBag, Menu, X, MessageCircle, UserRound } from "lucide-react";
+import { ArrowRight, Heart, ChevronDown, ShoppingBag, Menu, X, MessageCircle, UserRound, Home, LayoutGrid } from "lucide-react";
 import { products } from "./products";
 import { mixedProducts, money, getCollection, prints } from "./collections";
 import ProductSearch, { matchesProduct } from "./ProductSearch";
@@ -72,6 +72,13 @@ export default function StoreShell({children}:{children:ReactNode}) {
       </nav>
     </header>
     {children}
+    <nav className="mobile-shop-nav" aria-label="Mobile shopping navigation">
+      <Link href="/" className={path==="/"?"current":""} aria-current={path==="/"?"page":undefined} onClick={close}><Home size={22}/><span>Home</span></Link>
+      <Link href="/collections/all" className={(path.startsWith("/collections/")&&path!=="/collections/wishlist")||path.startsWith("/products/")?"current":""} aria-current={path==="/collections/all"?"page":undefined} onClick={close}><LayoutGrid size={22}/><span>Shop</span></Link>
+      <Link href="/collections/wishlist" className={path==="/collections/wishlist"?"current":""} aria-current={path==="/collections/wishlist"?"page":undefined} onClick={close}><span className="mobile-nav-icon"><Heart size={22}/>{wishlist.length>0&&<b>{wishlist.length}</b>}</span><span>Wishlist</span></Link>
+      <button type="button" className={cartOpen?"current":""} aria-label={"Open shopping bag ("+cart.length+")"} aria-expanded={cartOpen} onClick={()=>{close();setCartOpen(true);}}><span className="mobile-nav-icon"><ShoppingBag size={22}/>{cart.length>0&&<b>{cart.length}</b>}</span><span>Bag</span></button>
+      <Link href="/account" className={path.startsWith("/account")?"current":""} aria-current={path==="/account"?"page":undefined} onClick={close}><UserRound size={22}/><span>Account</span></Link>
+    </nav>
       <footer id="contact">
         <div className="footer-main">
           <div className="footer-brand">

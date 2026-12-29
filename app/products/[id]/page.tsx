@@ -5,6 +5,10 @@ import { notFound } from "next/navigation";
 import KurtiDetails from "../../KurtiDetails";
 import RelatedProducts, { DetailActions } from "../../RelatedProducts";
 import { collectionOf } from "../../collections";
+import ProductGallery from "../../ProductGallery";
+import CustomerReviews from "../../CustomerReviews";
+import { buyNowUrl } from "../../order";
+import { MessageCircle } from "lucide-react";
 
 export default async function ProductPage({
   params,
@@ -15,27 +19,14 @@ export default async function ProductPage({
   const product = products.find((p) => p.id === Number(id));
 
   if (!product) notFound();
-  if (product.category === "Short Kurtis" && product.variants?.length) return <><KurtiDetails product={product} /><RelatedProducts id={product.id}/></>;
+  if (product.category === "Short Kurtis" && product.variants?.length) return <><KurtiDetails product={product} /><CustomerReviews product={product}/><RelatedProducts id={product.id}/></>;
 
   const isSaree = product.category === "Sarees";
   const isSilkSaree = isSaree && product.sareeType === "Maheswari Silk";
   const isSuit = product.category === "Suits";
   const freeDelivery = isSaree || isSuit;
-  const productUrl = `https://rd-handicrafts.vercel.app/products/${product.id}`;
-
-  const message = encodeURIComponent(
-    `Hello RD Handicrafts! I want to order ${product.name}.
-
-Price: ₹${product.price}
-Delivery: ${freeDelivery ? "FREE" : "Confirm at checkout"}
-
-Product Link: ${productUrl}
-
-Please share order details.`
-  );
-
   return (
-    <><main style={{
+    <><main className="standard-detail" style={{
       maxWidth: 1100,
       margin: "auto",
       padding: "30px 20px",
@@ -51,21 +42,13 @@ Please share order details.`
 
       <div style={{
         display: "grid",
-        gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+        gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))",
         gap: 40,
         marginTop: 28,
         alignItems: "start"
       }}>
         <div>
-          <img
-            src={product.image}
-            alt={product.name}
-            style={{
-              width: "100%",
-              borderRadius: 12,
-              display: "block"
-            }}
-          />
+          <ProductGallery name={product.name} slides={[{src:product.image,label:"Product photo"}]} thumbnails />
         </div>
 
         <div>
@@ -114,6 +97,9 @@ Please share order details.`
             </span>}
           </div>
 
+          <a className="detail-buy-now" href={buyNowUrl(product)} target="_blank" rel="noreferrer"><MessageCircle size={21}/> Buy now on WhatsApp</a>
+          <DetailActions product={product}/>
+          <p className="purchase-hint">Confirm availability and delivery details directly with us on WhatsApp.</p>
           <div style={{
             borderTop: "1px solid #eadfd6",
             borderBottom: "1px solid #eadfd6",
@@ -190,36 +176,8 @@ Please share order details.`
             ✓ Easy ordering through WhatsApp
           </p>
 
-          <a
-            href={`https://wa.me/918932071373?text=${message}`}
-            target="_blank"
-            rel="noreferrer"
-            style={{
-              display: "block",
-              textAlign: "center",
-              padding: "16px 20px",
-              background: "var(--green)",
-              color: "white",
-              borderRadius: 7,
-              textDecoration: "none",
-              fontWeight: 700,
-              marginTop: 25
-            }}
-          >
-            Order Now on WhatsApp
-          </a>
-
-          <p style={{
-            textAlign: "center",
-            fontSize: 13,
-            color: "#806e62",
-            marginTop: 12
-          }}>
-            Have questions? Contact us on WhatsApp.
-          </p>
-          <DetailActions product={product}/>
         </div>
       </div>
-    </main><RelatedProducts id={product.id}/></>
+    </main><CustomerReviews product={product}/><RelatedProducts id={product.id}/></>
   );
 }

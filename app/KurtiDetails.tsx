@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowLeft, Check, Truck, PackageCheck, MessageCircle } from "lucide-react";
 import ProductGallery from "./ProductGallery";
 import { DetailActions } from "./RelatedProducts";
+import { buyNowUrl } from "./order";
 import { kurtiSizes, type KurtiSize, type Product } from "./products";
 
 export default function KurtiDetails({ product }: { product: Product }) {
@@ -18,7 +19,7 @@ export default function KurtiDetails({ product }: { product: Product }) {
     setSize("");
   };
   const selectedBust = kurtiSizes.find(s => s.label === size)?.bust;
-  const message = "Hello RD Handicrafts! I want to order " + product.name + ".\n\nDesign: " + variant.name + "\nSize: " + size + " (Bust " + selectedBust + ")\nPrice: ₹" + product.price + "\nDelivery: FREE\nProduct Link: https://rd-handicrafts.vercel.app/products/" + product.id + "\n\nPlease confirm availability and share order details.";
+
 
   return <main className="kurti-detail-page">
     <Link className="kurti-back" href="/collections/short-kurtis"><ArrowLeft size={17} /> Back to collection</Link>
@@ -52,7 +53,7 @@ export default function KurtiDetails({ product }: { product: Product }) {
           </div>
           <p className="kurti-hint">{variant.sizes ? "Available sizes shown for this design." : "Size availability will be confirmed on WhatsApp."}</p>
         </div>
-        {size ? <a className="kurti-order" target="_blank" rel="noreferrer" href={"https://wa.me/918932071373?text=" + encodeURIComponent(message)}><MessageCircle size={20} /> Order on WhatsApp</a> : <button className="kurti-order" disabled type="button"><MessageCircle size={20} /> Select a size to order</button>}
+        {size ? <a className="kurti-order" target="_blank" rel="noreferrer" href={buyNowUrl(product,{design:variant.name,size,bust:selectedBust})}><MessageCircle size={20} /> Buy now on WhatsApp</a> : <button className="kurti-order" disabled type="button"><MessageCircle size={20} /> Select a size to buy</button>}
         <DetailActions product={product}/>
         <section className="kurti-description">
           <h2>Product details</h2>
